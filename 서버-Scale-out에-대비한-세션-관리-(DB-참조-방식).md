@@ -3,4 +3,4 @@
 그래서 세션정보를 데이터베이스에 저장하고 모든 서버가 데이터베이스를 통해 세션정보를 참조하는 방식을 사용했습니다. 클라이언트는 로그인 시에 세션에 해당하는 key인 ‘토큰’을 발급 받습니다. 대부분의 API 호출에 인증이 필요하기에, 필터 계층에서 이 토큰의 유효성을 검사함으로써 인증을 진행합니다.
 
 
-<img width="1061" alt="스크린샷 2023-02-11 오후 4 45 19" src="https://user-images.githubusercontent.com/66104031/218246882-da9f4358-3b89-43fa-aeeb-b1a852f5c6df.png">)
+<img width="1061" alt="스크린샷 2023-02-11 오후 4 45 19" src="https://user-images.githubusercontent.com/66104031/218246882-da9f4358-3b89-43fa-aeeb-b1a852f5c6df.png">
