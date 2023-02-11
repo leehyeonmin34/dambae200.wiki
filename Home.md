@@ -1,6 +1,6 @@
 # 문제 해결
 
-
+<br />
 [서버 Scale out에 대비한 세션 관리 (DB 참조 방식)]https://github.com/leehyeonmin34/dambae200/wiki/%EC%84%9C%EB%B2%84-Scale-out%EC%97%90-%EB%8C%80%EB%B9%84%ED%95%9C-%EC%84%B8%EC%85%98-%EA%B4%80%EB%A6%AC-(DB-%EC%B0%B8%EC%A1%B0-%EB%B0%A9%EC%8B%9D)()
 
 [Jenkins와 Docker를 이용한 자동 무중단 배포
