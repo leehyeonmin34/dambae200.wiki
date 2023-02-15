@@ -2,7 +2,7 @@
 
 그래서 업데이트 서비스가 실행되면 DB에 바로 쓰지 않고, 캐시에 넣어놓고 주기적으로 DB에 반영시키는 방식을 코드 수준에서 구현했었습니다. ScheduledFuture, TaskScheduler를 이용해, 동적으로 스케줄링할 수 있는 [커스텀 스케줄러 서비스](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/scheduler/service/SchedulerService.java)를 만들었습니다. UPDATE가 발생하면 Flushing(캐시 내용을 DB에 반영) 스케줄러를 작동시키고, 그 Flushing 스케줄러를 멈추는 스케줄러 또한 작동시킵니다. 캐시에 쌓인 데이터가 Flushing 스케줄러에 의해 주기적으로 DB에 반영하는 작업을 하며, 일정 시간 동안 Flushing이 발생하지 않으면 두 스케줄러를 모두 삭제하도록 구현했습니다.
 
-<img width="700" alt="스크린샷 2023-02-15 오후 12 39 04" src="https://user-images.githubusercontent.com/66104031/218922847-c2c262d1-a840-41a6-a476-02048bef1671.png">
+<img width="100%" alt="스크린샷 2023-02-15 오후 12 39 04" src="https://user-images.githubusercontent.com/66104031/218922847-c2c262d1-a840-41a6-a476-02048bef1671.png">
 
 
 <br />
