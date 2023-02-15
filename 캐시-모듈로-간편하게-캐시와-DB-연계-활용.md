@@ -2,6 +2,7 @@
 
 만약 캐시 기술이 변경되더라도, 서비스 로직은 변경없고 캐시 모듈 구현부분만 달라지면 되게끔, 캐시 이름 문자열과 key 등 기술 종속적이지 않은 파라미터를 받아 구현되었습니다. DB 관련 로직은 함수를 인자로 받아,  캐시 메서드를 유연한 방식으로 사용할 수 있게 했습니다.
 
+<br />
 
 [🔗 캐시 모듈](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/service/CacheModule.java)
 ```java
@@ -29,9 +30,10 @@
         return result;
     }
 ```
-
+<br />
 
 그리고 Entity의 Primary Key를 이용한 Look-aside 조회, write-through 삭제 등 단순하면서 여러 도메인에 걸쳐서 사용될 수 있는 공통 로직은 한 번 더 CacheableRepository라는 클래스 안에 넣고, 특정 도메인의 정보를 인자로 받아 빈으로 등록해서 해당 도메인의 서비스 레이어에서 더 간결하게 호출할 수 있게 했습니다. 
+<br />
 
 [🔗 도메인 공통 인자를 받아 도메인 특화 캐시 모듈 Bean(CacheableRepository) 생성](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/service/CacheableRepository.java)
 ```java
@@ -52,6 +54,8 @@ public class CacheableRepository<K, V, REPO extends JpaRepository<V, K>> {
     ...
 ```
 
+<br />
+
 [🔗 속성 설정하며 Bean으로 등록](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/config/CacheableRepositoryBeans.java)
 ```java
 @Bean
@@ -59,6 +63,7 @@ public class CacheableRepository<K, V, REPO extends JpaRepository<V, K>> {
         return new CacheableRepository<>(CacheEnv.CIGARETTE, cigaretteRepository, Cigarette::getId, cacheModule);
     }
 ```
+<br />
 
 단순하게 호출
 ```java
