@@ -23,6 +23,8 @@
 
 ### 로직이 잘 보이고 유지보수하기 좋은 코드
 - [HTTP, 소켓통신에서 인터셉터로 권한 검사](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B6%8C%ED%95%9C-%EA%B2%80%EC%82%AC%EC%99%80-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)
+    - ChannelInterceptor로 소켓 통신 권한 검사
+    - StompSubProtocolErrorHandler로 소켓 통신 용 ControllerAdvice 밖 예외 처리
 - [예외 처리](https://github.com/leehyeonmin34/dambae200/wiki/%ED%8A%B8%EB%A6%AC%EA%B5%AC%EC%A1%B0%EC%9D%98-%EB%9F%B0%ED%83%80%EC%9E%84-%EC%98%88%EC%99%B8%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)
     - 트리구조의 런타임 예외 상속 적극 활용
     - ControllerAdvice, ExceptionHandler 활용
