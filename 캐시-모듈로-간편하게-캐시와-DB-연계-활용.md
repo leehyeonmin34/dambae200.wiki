@@ -65,7 +65,7 @@ public class CacheableRepository<K, V, REPO extends JpaRepository<V, K>> {
 ```
 <br />
 
-단순하게 호출
+사용 시 훨씬 적어진 파라미터 (기존 4-5개 -> 1-2개)
 ```java
 Cigarette cigarette = cigaretteCacheableRepository.getCacheOrLoad(request.getCigaretteId());
 ```
