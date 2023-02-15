@@ -32,7 +32,7 @@
 ```
 <br />
 
-그리고 Entity의 Primary Key를 이용한 Look-aside 조회, write-through 삭제 등 단순하면서 여러 도메인에 걸쳐서 사용될 수 있는 공통 로직은 한 번 더 CacheableRepository라는 클래스 안에 넣고, 특정 도메인의 정보를 인자로 받아 빈으로 등록해서 해당 도메인의 서비스 레이어에서 더 간결하게 호출할 수 있게 했습니다. 
+그리고 Entity의 Primary Key를 이용한 Look-aside 조회, write-through 삭제 등 단순하면서 여러 도메인에 걸쳐서 사용될 수 있는 공통 로직은 한 번 더 CacheableRepository라는 클래스 안에 넣고, 특정 도메인의 정보를 인자로 받아 빈으로 등록해서 해당 도메인의 서비스 레이어에서 더 간결하게 호출할 수 있게도 했습니다. 
 <br />
 
 [🔗 도메인 공통 인자를 받아 도메인 특화 캐시 모듈 Bean(CacheableRepository) 생성](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/service/CacheableRepository.java)
@@ -70,3 +70,6 @@ public class CacheableRepository<K, V, REPO extends JpaRepository<V, K>> {
 Cigarette cigarette = cigaretteCacheableRepository.getCacheOrLoad(request.getCigaretteId());
 ```
 
+<img width="1029" alt="스크린샷 2023-02-15 오후 12 26 31" src="https://user-images.githubusercontent.com/66104031/218919693-75a3347a-6a4d-4b53-a735-498968c0bd92.png">
+
+필요에 따라 유연함과 간결함을 선택할 수 있는 구조입니다.
