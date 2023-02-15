@@ -6,6 +6,9 @@
 
 <img width="100%" alt="스크린샷 2023-02-15 오후 12 39 04" src="https://user-images.githubusercontent.com/66104031/218922847-c2c262d1-a840-41a6-a476-02048bef1671.png">
 
+<img width="949" alt="스크린샷 2023-02-15 오후 1 19 27" src="https://user-images.githubusercontent.com/66104031/218929120-22155c33-9f71-45d0-8d43-2722dd9d89fd.png">
+
+
 <br />
 
 # 결국 철회했습니다
