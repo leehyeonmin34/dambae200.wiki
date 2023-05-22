@@ -16,29 +16,23 @@ look-aside는 캐시가 없을 시 DB를 조회하는 로직인데, DB를 조회
 ```
 
 ```java
-    // 캐시 모듈 내부
-    // 복수개의 Key들을 입력받아 조회
-    public <K, V> List<V> getAllCacheOrLoadByKeys(CacheType cacheType
-            , List<K> keys
-            , Function<List<K>
-            , List<V>> dbLoadFunction){
+    // 캐시 모듈. look-aside 조회 메서드
+    // cacheName, key에 해당하는 캐시들을 먼저 조회한 뒤, 캐시에 없으면 다른 저장소 조회(loadFunction 수행)
+    public <K, V> V getCacheOrLoad(CacheType cacheType, K key, Function<K, V> dbLoadFunction) {
 
-        List<K> notCachedKeys = new ArrayList<>();
-        List<V> result = new ArrayList<>();
+        String cacheKey = getCacheKey(cacheType, key);
+        V cached = (V) ops.get(cacheKey);
 
-        keys.forEach(key -> {
-            String cacheKey = getCacheKey(cacheType, key);
-            V cached = (V)ops.get(cacheKey);
-            // 캐시에 값 있으면 결과에 추가, 없으면 따로 리스트에 적재
-            if (cached != null) result.add(cached);
-            else notCachedKeys.add(key);
-        });
+        // 캐시에 값 있을 때 바로 리턴
+        if (cached != null) {
+            log.info(String.format("캐시 사용 - cachaName: %s, key: %s", cacheType.getCacheName(), key));
+            return cached;
+        }
 
-        // 캐시되지 않은 값들은 DB에서 불러옴
-        List<V> loaded = dbLoadFunction.apply(notCachedKeys);
-        result.addAll(loaded);
-
-        return result;
+        // 캐시에 값 없을 땐 다른 저장소 조회, 캐시에 저장
+        V loaded = dbLoadFunction.apply(key);
+        ops.set(key, loaded, cacheType.getTtlSecond(), TimeUnit.SECONDS);
+        return loaded;
     }
 ```
 <br />
