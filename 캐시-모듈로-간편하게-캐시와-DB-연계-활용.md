@@ -37,8 +37,8 @@ look-aside는 캐시가 없을 시 DB를 조회하는 로직인데, DB를 조회
 ```
 <br />
 
-# 캐시모듈을 한 번 더 감싸 간결하게 사용하는 CacheableRepository
-Entity의 Primary Key를 이용한 Look-aside 조회, write-through 삭제 등 단순하면서 여러 도메인에 걸쳐서 사용될 수 있는 공통 로직은 한 번 더 CacheableRepository라는 클래스 안에 넣고, 특정 도메인의 정보를 인자로 받아 빈으로 등록해서 해당 도메인의 서비스 레이어에서 더 간결하게 호출할 수 있게도 했습니다. 
+# 캐시모듈을 한 번 더 감싸 간결하게 사용하는 CacheableRepository 
+Entity의 id를 이용한 Look-aside 조회, write-through 삭제 등 단순한 로직들은 여러 도메인에 걸쳐서 동일하게 사용되었고, 매번 DB로직과 캐시타입 등의 인자를 넣어줘야 했습니다. 이런 부분은 좀 더 간결해질 수 있겠다 싶어서, 이런 로직은 한 번 더 CacheableRepository라는 클래스 안에 넣고, 특정 도메인의 정보를 주입 받아 빈으로 등록해서 해당 도메인의 서비스 레이어에서 더 간결하게 호출할 수 있게도 했습니다. 
 <br />
 
 [🔗 도메인 공통 인자를 받아 도메인 특화 캐시 모듈 Bean(CacheableRepository) 생성](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/service/CacheableRepository.java)
@@ -62,7 +62,7 @@ public class CacheableRepository<K, V, REPO extends JpaRepository<V, K>> {
 
 <br />
 
-[🔗 속성 설정하며 Bean으로 등록](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/config/CacheableRepositoryBeans.java)
+[🔗 도메인 속성 주입하며 Bean으로 등록](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/config/CacheableRepositoryBeans.java)
 ```java
 @Bean
     public CacheableRepository<Long, Cigarette, CigaretteRepository> cigaretteCacheableRepository(){
