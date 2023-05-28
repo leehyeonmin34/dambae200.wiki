@@ -114,4 +114,4 @@ EXEC #'key'에 해당하는 값이 MULTI 했을 때와는 달라 트랜잭션이
 
 ## 원자성을 보장하는 다양한 방법
 
-그 외에도  SessionCallback, LuaScript 등을 사용해서 원자성을 보장하는 방법을 알게 되었습니다. 트랜잭션 전파가 필요하면 @Transactional, 낙관적 락이 필요한 경우엔 SessionCallback, 트랜잭션 중간에 set한 키에 대해 get하려면 LuaScript, 비관적 락이 필요한 경우에 분산락을 사용하면 되니, 필요할 때 적절히 사용할 수 있을 것 같습니다.
+그 외에도  SessionCallback, LuaScript 등을 사용해서 원자성을 보장하는 방법을 알게 되었습니다. 트랜잭션 전파가 필요하면 @Transactional, 낙관적 락이 필요한 경우엔 SessionCallback, 트랜잭션 중간에 set한 키에 대해 get하려면 LuaScript, 분산환경에서 비관적 락이 필요한 경우에 분산락을 사용하면 되니, 필요할 때 적절히 사용할 수 있을 것 같습니다.
