@@ -1,0 +1,15 @@
+> ### 요약
+> Redis에 @Transactional이 안 먹혀서 설정하는 법을 찾아보게 되었고, 그 과정에서 SessionCallback과 LuaScript 등 원자성을 보장하는 다양한 방법에 대해서도 알게 되었습니다.
+> 
+
+# 문제 : Redis는 @Transactional이 안 되네?
+사용자가 사용하는 담배목록 안에는 약 200개의 담배가 있는데, 이 순서를 조정하면 200개의 순서정보를 DB에 업데이트합니다. 그런데 만에 하나 업데이트 중간에 문제가 생기면 일부정보만 DB 혹은 캐시에 반영되고, 일부정보는 예전정보가 그대로 남아있을 수 있습니다. 이렇게 되면 순서정보가 꼬이기 때문에, 200개의 순서정보를 업데이트하는 과정은 Atomic하게 진행되어야하기 때문에 @Transactional 애너테이션으로 원자성을 보장했습니다. 그런데 트랜잭션이 롤백되어도 Redis에 저장한 캐시 내용은 롤백되지 않는 문제가 있었습니다.
+
+# 해결 : Redis 트랜잭션 설정
+redisTemplate의 enableTransaction을 true로 설정해주고, PlatformTransactionManager 빈이 필요한데 Lettuce는 해당 빈을 자동 등록하지 않기 때문에 JpaTransactionManager를 직접 빈으로 등록해주는 등의 설정을 해주고 테스트를 해보니 @Transactional이 레디스 트랜잭션 또한 지원함을 확인할 수 있었습니다.
+
+# 배운 점
+레디스 트랜잭션은 명령어를 모아서 한번에 실행하기 때문에, 트랜잭션 중간에 set한 key에 대해 get해와서 그 값을 기준으로 분기를 나눈다거나 하는 연산이 안된다는 성질을 알게되었습니다.
+그 외에도  SessionCallback, LuaScript 등을 사용해서 원자성을 보장하는 방법을 알게 되었습니다.
+
+트랜잭션 전파가 필요하면 @Transactional, 낙관적 락이 필요한 경우엔 SessionCallback, 트랜잭션 중간에 set한 키에 대해 get하려면 LuaScript를 사용하면 될 것 같다.
