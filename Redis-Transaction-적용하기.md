@@ -103,7 +103,7 @@ EXEC #'key'에 해당하는 값이 MULTI 했을 때와는 달라 트랜잭션이
 
 
 ## 스프링 레디스 트랜잭션의 read/write 명령어의 실행과정 차이
-레디스 트랜잭션을 공부하며 또 인상적이었던 부분은, 레디스 트랜잭션은 명령어를 모아서 한번에 실행하기 때문에, 트랜잭션 중간에 set한 key에 대해 get해와서 그 값을 기준으로 분기를 나눈다거나 하는 연산이 안된다는 것이었습니다.
+레디스 트랜잭션을 공부하며 또 인상적이었던 부분은, 레디스 트랜잭션은 롤백개념이 없고 에러가 발생하지 않는다면 큐 안의 명령어들을 실행하는 방식이기 때문에, @Transactional이 끝나기 전까지는 반영이 되지 않는다는 점이었습니다. 그래서 트랜잭션 중간에 set한 key에 대해 get해와서 그 값을 기준으로 분기를 나눈다거나 하는 연산이 안된다는 점이 새로웠습니다.
 
 공식문서에서 해당 내용에 대해 설명하는 글귀입니다.
 > Spring Data Redis distinguishes between read-only and write commands in an ongoing transaction. Read-only commands, such as KEYS, are piped to a fresh (non-thread-bound) RedisConnection to allow reads. Write commands are queued by RedisTemplate and applied upon commit.
