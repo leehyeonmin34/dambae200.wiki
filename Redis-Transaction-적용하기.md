@@ -108,9 +108,9 @@ EXEC #'key'에 해당하는 값이 MULTI 했을 때와는 달라 트랜잭션이
 공식문서에서 해당 내용에 대해 설명하는 글귀입니다.
 > Spring Data Redis distinguishes between read-only and write commands in an ongoing transaction. Read-only commands, such as KEYS, are piped to a fresh (non-thread-bound) RedisConnection to allow reads. Write commands are queued by RedisTemplate and applied upon commit.
 
-> Spring Data Redis는 진행중인 트랜잭션 내의 read-only 명령과 write 명령을 구분한다. KEYS와 같은 read-only명령은 fresh(non-thread-bound) 레디스커넥션을 사용한다. Write 명령은 RedisTemplate에 의해 큐에 쌓이며 커밋 시에 반영된다.
+> Spring Data Redis는 진행중인 트랜잭션 내의 read-only 명령과 write 명령을 구분된다. KEYS와 같은 read-only명령은 fresh(non-thread-bound) 레디스커넥션을 사용한다. Write 명령은 RedisTemplate에 의해 큐에 쌓이며 커밋 시에 반영된다.
 
-테스트 시 느껴본 결과, readOnly 명령어는 명령어 메서드가 실행되는 시점에 레디스와 통신이 되는 것 같고, write 명령어는 큐에 쌓여있다가 @Transactional 섹션이 끝나고 commit된 후에 반영이 되는 것 같다. 다른 사람들의 글을 살펴봤을 땐, @Transactional 내에서 read하면 무조건 null이 반환되는 것으로 설명되어있어, 이 부분에서 조사된 내용과 달라서 혼란이 있었는데 공식문서를 보니 궁금증이 해결됐다.
+테스트 시 느껴본 결과, readOnly 명령어는 명령어 메서드가 실행되는 시점에 레디스와 통신이 되는 것 같고, write 명령어는 큐에 쌓여있다가 @Transactional 섹션이 끝나고 commit된 후에 반영이 되는 것 같았습니다. 다른 사람들의 글을 살펴봤을 땐 @Transactional 내에서 read하면 무조건 null이 반환되는 것으로 설명되어있어, 이 부분에서 조사된 내용과 달라서 혼란이 있었는데 공식문서를 보니 아무래도 변경이 있던 것 같습니다.
 
 ## 원자성을 보장하는 다양한 방법
 
