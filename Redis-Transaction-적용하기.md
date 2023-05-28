@@ -8,8 +8,40 @@
 # 해결 : Redis 트랜잭션 설정
 redisTemplate의 enableTransaction을 true로 설정해주고, PlatformTransactionManager 빈이 필요한데 Lettuce는 해당 빈을 자동 등록하지 않기 때문에 JpaTransactionManager를 직접 빈으로 등록해주는 등의 설정을 해주고 테스트를 해보니 @Transactional이 레디스 트랜잭션 또한 지원함을 확인할 수 있었습니다.
 
-# 배운 점
-레디스 트랜잭션은 명령어를 모아서 한번에 실행하기 때문에, 트랜잭션 중간에 set한 key에 대해 get해와서 그 값을 기준으로 분기를 나눈다거나 하는 연산이 안된다는 성질을 알게되었습니다.
-그 외에도  SessionCallback, LuaScript 등을 사용해서 원자성을 보장하는 방법을 알게 되었습니다.
+```java
+@Configuration
+@EnableTransactionManagement                                  // (1)
+public class RedisTxContextConfiguration {
 
-트랜잭션 전파가 필요하면 @Transactional, 낙관적 락이 필요한 경우엔 SessionCallback, 트랜잭션 중간에 set한 키에 대해 get하려면 LuaScript를 사용하면 될 것 같다.
+  @Bean
+  public StringRedisTemplate redisTemplate() {
+    StringRedisTemplate template = new StringRedisTemplate(redisConnectionFactory());
+    template.setEnableTransactionSupport(true);               // (2)
+    return template;
+  }
+
+  @Bean
+  public RedisConnectionFactory redisConnectionFactory() {
+    // jedis || Lettuce
+  }
+
+  @Bean
+    public PlatformTransactionManager transactionManager() {  // (3)
+        return new JpaTransactionManager();
+    }
+}
+
+
+```
+
+# 레디스 트랜잭션의 특징과 대안에 대해 알게되다
+레디스에 트랜잭션을 적용하면서 여러가지를 배웠습니다. 제일 특이한 부분은 레디스 트랜잭션은 명령어를 모아서 한번에 실행하기 때문에, 트랜잭션 중간에 set한 key에 대해 get해와서 그 값을 기준으로 분기를 나눈다거나 하는 연산이 안된다는 성질을 알게되었습니다. 
+
+공식문서에서 해당 내용에 대해 설명하는 글귀입니다.
+> Spring Data Redis distinguishes between read-only and write commands in an ongoing transaction. Read-only commands, such as KEYS, are piped to a fresh (non-thread-bound) RedisConnection to allow reads. Write commands are queued by RedisTemplate and applied upon commit.
+
+> Spring Data Redis는 진행중인 트랜잭션 내의 read-only 명령과 write 명령을 구분한다. KEYS와 같은 read-only명령은 새로운(non-thread-bound) 레디스커넥션을 사용한다. Write 명령은 RedisTemplate에 의해 큐에 쌓이며 커밋 시에 반영된다.
+
+테스트 시 느껴본 결과, readOnly 명령어는 명령어 메서드가 실행되는 시점에 레디스와 통신이 되는 것 같고, write 명령어는 @Transactional 섹션이 끝나고 commit된 후에 반영이 되는 것 같다. 다른 사람들의 글을 살펴봤을 땐, @Transactional 내에서 read하면 무조건 null이 반환되는 것으로 설명되어있어, 이 부분에서 조사된 내용과 달라서 혼란이 있었는데 공식문서를 보니 궁금증이 해결됐다. 
+
+그 외에도  SessionCallback, LuaScript 등을 사용해서 원자성을 보장하는 방법을 알게 되었습니다. 트랜잭션 전파가 필요하면 @Transactional, 낙관적 락이 필요한 경우엔 SessionCallback, 트랜잭션 중간에 set한 키에 대해 get하려면 LuaScript를 사용하면 되니, 필요할 때 적절히 사용할 수 있을 것 같습니다.
