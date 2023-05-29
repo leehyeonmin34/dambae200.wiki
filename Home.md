@@ -17,7 +17,7 @@
 - [Jenkins와 Docker를 이용한 자동 무중단 배포](https://github.com/leehyeonmin34/dambae200/wiki/Jenkins%EC%99%80-Docker%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EC%9E%90%EB%8F%99-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC)
 
 ### 소켓 통신 활용
-- [잦은 수정의 공동 편집을 이벤트 기반의 STOMP 소켓통신으로 구현](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%A6%EC%9D%80-%EC%88%98%EC%A0%95%EC%9D%98-%EA%B3%B5%EB%8F%99-%ED%8E%B8%EC%A7%91%EC%9D%84-%EC%86%8C%EC%BC%93%ED%86%B5%EC%8B%A0%EC%9C%BC%EB%A1%9C-%EA%B5%AC%ED%98%84)
+- [잦은 수정의 공동 편집을 이벤트 기반의 STOMP 소켓통신으로 구현](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%A6%EC%9D%80-%EC%88%98%EC%A0%95%EC%9D%98-%EA%B3%B5%EB%8F%99-%ED%8E%B8%EC%A7%91%EC%9D%84-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98%EC%9D%98-STOMP-%EC%86%8C%EC%BC%93%ED%86%B5%EC%8B%A0%EC%9C%BC%EB%A1%9C-%EA%B5%AC%ED%98%84)
 - [통신 방식에 종속되지 않는 서비스 코드](https://github.com/leehyeonmin34/dambae200/wiki/%ED%86%B5%EC%8B%A0-%EB%B0%A9%EC%8B%9D%EC%97%90-%EC%A2%85%EC%86%8D%EB%90%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%BD%94%EB%93%9C)
 - [Http에서 발생한 예외와 소켓통신 중 발생한 예외를 일관되게 처리](https://github.com/leehyeonmin34/dambae200/wiki/%EB%9E%98%ED%8D%BC-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%B4-%ED%95%98%EB%82%98%EC%9D%98-%EC%BD%94%EB%93%9C%EB%A1%9C-HTTP,-%EC%86%8C%EC%BC%93-%EC%98%88%EC%99%B8-%EB%AA%A8%EB%91%90-%EC%B2%98%EB%A6%AC)
 - [비지니스 예외 발생 시 소켓 연결 유지하며 예외 메시지 발송](https://github.com/leehyeonmin34/dambae200/wiki/%EB%9E%98%ED%8D%BC-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%B4-%ED%95%98%EB%82%98%EC%9D%98-%EC%BD%94%EB%93%9C%EB%A1%9C-HTTP,-%EC%86%8C%EC%BC%93-%EC%98%88%EC%99%B8-%EB%AA%A8%EB%91%90-%EC%B2%98%EB%A6%AC)
