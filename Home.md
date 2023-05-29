@@ -3,12 +3,13 @@
 - 캐시 & Redis
     - [서버 부하를 줄이기 위해 캐싱 서버 적극 활용](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%90%EC%A3%BC-%EC%93%B0%EC%9D%B4%EB%8A%94-%EC%A0%95%EB%B3%B4%EB%8A%94-%EC%BA%90%EC%8B%9C%EB%A1%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
     - [간편하게 캐시와 DB를 활용하는 모듈 제작](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C-%EB%AA%A8%EB%93%88%EB%A1%9C-%EA%B0%84%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%BA%90%EC%8B%9C%EC%99%80-DB-%EC%97%B0%EA%B3%84-%ED%99%9C%EC%9A%A9)
+    - [상호배타적인 실행을 위해 분산락 AOP 제작](https://github.com/leehyeonmin34/dambae200/wiki/%EC%83%81%ED%98%B8%EB%B0%B0%ED%83%80%EC%A0%81%EC%9D%B8-%EC%8B%A4%ED%96%89%EC%9D%84-%EC%9C%84%ED%95%B4-%EB%B6%84%EC%82%B0%EB%9D%BD-AOP%EB%A5%BC-%EC%A0%81%EC%9A%A9)
+  - [Redis Transaction 적용하기](https://github.com/leehyeonmin34/dambae200/wiki/Redis-Transaction-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0)
 - DB 서버와의 통신 최소화
   - [DB 병목 지양을 위한 N + 1 쿼리 지양](https://github.com/leehyeonmin34/dambae200/wiki/JPA%EC%9D%98-%ED%8A%B9%EC%84%B1%EC%9D%84-%EC%9D%B4%ED%95%B4%ED%95%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
   - [DB 락 최소화를 위한 @Transational 최소화](https://github.com/leehyeonmin34/dambae200/wiki/JPA%EC%9D%98-%ED%8A%B9%EC%84%B1%EC%9D%84-%EC%9D%B4%ED%95%B4%ED%95%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
   - [코드 수준의 동적 스케줄러로 캐시에서 DB로 Write-Back](https://github.com/leehyeonmin34/dambae200/wiki/%EB%8F%99%EC%A0%81-%EC%8A%A4%EC%BC%80%EC%A4%84%EB%A7%81%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%BA%90%EC%8B%9C-Write-back%EC%9C%BC%EB%A1%9C-DB-%ED%86%B5%EC%8B%A0-%ED%9A%9F%EC%88%98-%EC%A4%84%EC%9D%B4%EA%B8%B0)
   - [Redis Pipeline으로 Bulk Insert 시 네트워크 병목 개선](https://github.com/leehyeonmin34/dambae200/wiki/Redis-Pipeline%EC%9C%BC%EB%A1%9C-Bulk-Insert-%EC%8B%9C-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%B3%91%EB%AA%A9-%EA%B0%9C%EC%84%A0)
-  - [Redis Transaction 적용하기](https://github.com/leehyeonmin34/dambae200/wiki/Redis-Transaction-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0)
 
   
 ### 서버 확장과 운영을 고려한 방식
