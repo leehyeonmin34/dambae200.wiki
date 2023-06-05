@@ -6,6 +6,7 @@
     - [원자성을 위해 Redis에 @Transactional 적용하기](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9B%90%EC%9E%90%EC%84%B1%EC%9D%84-%EC%9C%84%ED%95%B4-Redis%EC%97%90-@Transactional-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0)
     - [쓰기스큐 방지를 위해 분산락 AOP 제작](https://github.com/leehyeonmin34/dambae200/wiki/%EC%93%B0%EA%B8%B0%EC%8A%A4%ED%81%90-%EB%B0%A9%EC%A7%80%EB%A5%BC-%EC%9C%84%ED%95%B4-%EB%B6%84%EC%82%B0%EB%9D%BD-AOP-%EC%A0%81%EC%9A%A9)
     - [Redis 최적화 설정(maxmemory, eviction)](https://github.com/leehyeonmin34/dambae200/wiki/Redis-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%84%A4%EC%A0%95)
+    - [캐시에 저장-로드할 때 리플렉션으로 DTO-Entity 변환](https://github.com/leehyeonmin34/dambae200/wiki/캐시에-저장-로드할-때-리플렉션으로-DTO-Entity-변환)
 - DB 서버와의 통신 최소화
   - [DB 병목 지양을 위한 N + 1 쿼리 지양](https://github.com/leehyeonmin34/dambae200/wiki/JPA%EC%9D%98-%ED%8A%B9%EC%84%B1%EC%9D%84-%EC%9D%B4%ED%95%B4%ED%95%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
   - [DB 락 최소화를 위한 @Transational 최소화](https://github.com/leehyeonmin34/dambae200/wiki/JPA%EC%9D%98-%ED%8A%B9%EC%84%B1%EC%9D%84-%EC%9D%B4%ED%95%B4%ED%95%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
