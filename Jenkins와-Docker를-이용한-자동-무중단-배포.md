@@ -1,3 +1,38 @@
-코드를 깃헙에 푸시하면 젠킨스의 파이프라인을 타고 웹서버로 빌드 파일이 전송됩니다. 웹서버에선 그 파일로 컨테이너가 생성되며, blue-green  방식을 통해 무중단 배포가 이뤄지고, 사용자는 nginx에 의해 앱 서버로 연결됩니다. 클라우드 플랫폼은 Naver Cloud Platform을 사용했습니다.
+> ### 요약
+> 
 
-<img width="1738" alt="스크린샷 2023-02-15 오후 3 15 32" src="https://user-images.githubusercontent.com/66104031/218947675-67efaf89-ce30-48b1-9e99-5f1d75c71d29.png">
+# Blue-Green 무중단 배포
+깃헙에 코드를 푸시할 때마다 새 코드를 클라우드 서버에 전송하고 빌드하고 실행하는 게 번거로워 자동배포가 진행되도록 했으면 좋겠다 생각했습니다. 그래서 조사해봤을 때 무중단 배포를 하는 게 실서비스를 가정했을 때 필수적이라고 생각되어 blue-green 방식으로 무중단배포를 구현해보았습니다. 
+
+## Blue-Green 무중단 배포란?
+비유하자면 blue, green이라는 2개의 달리기 선수가 바톤 터치를 하는 것과 비슷합니다. blue라는 이름의 컨테이너가 먼저 앱서버로써 작동하고 있는 상황에서, 새 코드가 배포되면 green이라는 이름의 컨테이너로 새 코드가 실행되고, 새 코드를 실행중인 green 컨테이너가 일정시간 문제없이 작동한다면 blue 컨테이너를 작동 중지 시키는 것입니다. 
+
+이런 방법 없이 배포한다면, 기존 코드를 중지시킨 뒤 새 코드를 실행시키는 시간 사이에 서비스가 불가해지는데, 이는 사용자 입장에선 갑자기 서비스가 먹통이 되는 상황입니다. blue-green 방식으로 새 코드(green)가 정상적으로 작동함을 확인한 뒤 기존 코드(blue)를 중지시키는 방식으로 서비스 중단 없이 배포할 수 있게 됩니다.
+
+## 파이프라인 과정
+
+![image 180](https://github.com/leehyeonmin34/dambae200/assets/66104031/c5268d84-622a-4e04-bfa0-2ef2eef46831)
+
+0. 코드를 깃헙에 푸시하면 젠킨스로 웹훅을 날려 젠킨스의 파이프라인이 진행됩니다.
+1. 먼저 깃헙에서 소스코드를 젠킨스 서버로 클론해옵니다.
+2. 소스코드를 gradle로 빌드합니다.
+3. 그리고 소스코드에 포함된 [Dockerfile](https://github.com/leehyeonmin34/dambae200/blob/main/Dockerfile) 을 이용해 Docker 이미지로 빌드하는데, 이 때 프로덕션 프로파일을 활성화시킵니다.
+4. 만들어진 이미지를 [DockerHub에 푸시](https://hub.docker.com/repository/docker/leehyeonmin34/dambae200-server/general) 합니다. 
+5. 그리고 젠킨스 서버에서 앱서버로 쉘 스크립트 명령어를 원격 실행해 DockerHub의 이미지를 앱서버로 Pull해옵니다.
+6. blue-green 배포 방식으로 컨테이너가 생성되도록 하는 [deploy.sh](https://github.com/leehyeonmin34/dambae200/blob/main/cicd/deploy.sh) 파일을 실행해 무중단배포를 구현했습니다. 
+
+[🔗 자세한 파이프라인 코드](https://github.com/leehyeonmin34/dambae200/blob/main/Jenkinsfile)
+
+사용자는 nginx에 의해 앱 서버로 연결됩니다. 클라우드 플랫폼은 Naver Cloud Platform을 사용했습니다.
+
+<img width="699" alt="스크린샷 2023-06-19 오후 3 01 56" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/f7cd5c38-d93a-4556-96fb-2df47d0612f8">
+
+
+원래는 위 그림처럼 모두 각각의 서버에서 작동하는 것으로 상상하면서 구현했는데, 실제로는 비용 문제로 인해 하나의 NCP 서버 내에 Docker 컨테이너들로 구성해서 각각 다른 서버로 요청을 보내는 것처럼 코드를 작성했습니다.
+<img width="937" alt="스크린샷 2023-06-19 오후 3 02 04" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/7d866af7-4958-4151-81bf-81211efe465b">
+
+
+
+## 왜 Dockerhub?
+빌드파일을 젠킨스 서버에서 앱서버로 넘기는 걸 처음엔 scp를 이용해 직접 전송하는 방식을 적용했었는데, DockerHub을 매개로 푸시,풀하는 게 빌드파일을 이미지화해서 클라우드에 저장도 같이하기 때문에 서버를 이미지로 관리하기 쉽겠다고 생각해서 그렇게 진행했습니다. 
+
