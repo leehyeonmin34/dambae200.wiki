@@ -1,5 +1,5 @@
 > ### 요약
->
+> DB 병목을 완화하기 위해 레플리케이션을 적용했습니다. 각 DB별로 DataSource 빈을 등록하고, AbstractRoutingDatasource를 이용해 트랜잭션의 readOnly 여부에 따라 DataSource를 동적으로 선택하도록 했습니다. 그리고 LazyConnectionDataSourceProxy를 사용함으로써 DataSource와 커넥션을 얻기 전에 미리 트랜잭션과의 동기화해서 AbstractRoutingDatasource에서 트랜잭션 정보를 제대로 불러와 적절한 DataSource를 선택하도록 했습니다.  
 
 <img width="516" alt="스크린샷 2023-06-23 오후 2 09 58" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/94314ec7-9fca-4f73-93ec-7da59dabe774">
 
