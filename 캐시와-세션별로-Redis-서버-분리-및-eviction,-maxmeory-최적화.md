@@ -78,7 +78,7 @@ public class sessionRedisConfig {
 ```
 
 ## 캐시모듈
-[캐시 모듈](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C-%EB%AA%A8%EB%93%88%EB%A1%9C-%EA%B0%84%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%BA%90%EC%8B%9C%EC%99%80-DB-%EC%97%B0%EA%B3%84-%ED%99%9C%EC%9A%A9) 에도 변화가 필요했습니다. 기존엔 redisTemplate이 하나였기 때문에 캐시모듈에 redisTemplate을 주입해서 사용했었는데, 지금은 RedisTemplate이 세션용, 캐시용으로 총 2개가 되었습니다. 그래서 redisTemplate을 주입하는 방식을 유지하면 세션 전용 캐시모듈, 일반 캐시 전용 캐시모듈 빈을 만들어 직접 등록해야했고 사용하는 측에선 해당 캐시타입이 어떤 캐시모듈을 사용하는 지 구분해서 주입받아야하기 떄문에 모듈 사용 시 불편함을 초래합니다. 
+[캐시 모듈](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C-%EB%AA%A8%EB%93%88%EB%A1%9C-%EA%B0%84%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%BA%90%EC%8B%9C%EC%99%80-DB-%EC%97%B0%EA%B3%84-%ED%99%9C%EC%9A%A9) 에도 변화가 필요했습니다. 기존엔 redisTemplate이 하나였기 때문에 캐시모듈에 redisTemplate을 주입해서 사용했었는데, 지금은 RedisTemplate이 세션용, 캐시용으로 총 2개가 되었습니다. 그래서 redisTemplate을 주입하는 방식을 유지하면 세션 전용 캐시모듈, 일반 캐시 전용 캐시모듈 빈을 만들어 직접 등록해야했고 사용하는 측에선 해당 캐시타입이 어떤 캐시모듈을 사용하는 지 구분해서 주입받아야하기 떄문에 모듈 사용 시 불편함을 초래합니다. 특정 캐시타입을 다른 레디스 서버를 사용하게끔 바꾸려면, 관련 캐시모듈 사용 부분을 모두 수정해야하기도 합니다.
 
 그래서 [redisTemplateFinder](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/service/RedisTemplateFinder.java) 라는 빈을 주입받아, 캐시타입이 Session이라면 Session 전용 RedisTemplate을, 아니라면 Cache전용 RedisTemplate을 사용할 수 있게끔 했습니다. 덕분에 캐시모듈을 사용하는 입장에선 이 캐시타입이 어떤 redisTemplate을 사용해야하는지 알 필요가 없어졌습니다.
 
