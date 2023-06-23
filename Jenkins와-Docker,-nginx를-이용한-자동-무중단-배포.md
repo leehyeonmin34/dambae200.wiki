@@ -31,11 +31,12 @@
 
 사용자는 nginx에 의해 앱 서버로 연결됩니다. 클라우드 플랫폼은 Naver Cloud Platform을 사용했습니다.
 
-<img width="699" alt="스크린샷 2023-06-19 오후 3 01 56" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/f7cd5c38-d93a-4556-96fb-2df47d0612f8">
+<img width="684" alt="스크린샷 2023-06-23 오전 11 54 09" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/301cd93a-c478-498b-91f5-b1fe0293c9c2">
+
 
 
 원래는 위 그림처럼 모두 각각의 서버에서 작동하는 것으로 상상하면서 구현했는데, 실제로는 비용 문제로 인해 하나의 NCP 서버 내에 Docker 컨테이너들로 구성해서 각각 다른 서버로 요청을 보내는 것처럼 코드를 작성했습니다.
-<img width="937" alt="스크린샷 2023-06-19 오후 3 02 04" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/7d866af7-4958-4151-81bf-81211efe465b">
+<img width="930" alt="스크린샷 2023-06-23 오전 11 54 15" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/bcb0ddf5-ec58-47cf-ac6d-8cdecea627de">
 
 
 
