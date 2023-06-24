@@ -38,11 +38,11 @@ spring:
 ```java
 // CacheModule 중
 public <K, V> V get(CacheType cacheType, K key){
-    // redisTemplateFinder를 통해 캐시타입을 기준으로 적절한 redisTemplate을 얻어옴
-    ValueOperations ops  = redisTemplateFinder.findOf(cacheType).opsForValue();
-    String cacheKey = getCacheKey(cacheType, key);
-    return (V)ops.get(cacheKey);
-}
+        // redisTemplateFinder를 통해 캐시타입을 기준으로 적절한 redisTemplate을 얻어옴
+        ValueOperations ops  = redisTemplateFinder.findOf(cacheType).opsForValue();
+        String cacheKey = getCacheKey(cacheType, key);
+        return (V)ops.get(cacheKey);
+        }
 ```
 
 
@@ -56,17 +56,27 @@ RedisTemplateFinder이 캐시타입을 기준으로 적절한 redisTemplate을 �
 // RedisTemplateFinder 중
 public RedisTemplate findOf(CacheType cacheType){
         if (cacheType.equals(CacheType.SESSION_INFO))
-            return sessionRedisTemplate;
+        return sessionRedisTemplate;
         else return cacheRedisTemplate;
-    }
+        }
 ```
 
-하지만 이렇게 할 경우 캐시 타입이 추가되었을 때 이 분기 로직에 대해 인지하고 필요하다면 분기를 나눠주는 수정이 필요하게 되는데, 이 부분을 깜빡하고 그냥 진행하여 의도치 않은 서버에 저장될 수 있는 문제가 있었습니다. 
+하지만 이렇게 할 경우 캐시 타입이 추가되었을 때 이 분기 로직에 대해 인지하고 필요하다면 분기를 나눠주는 수정이 필요하게 되는데, 이 부분을 깜빡하고 그냥 진행하여 의도치 않은 서버에 저장될 수 있는 문제가 있었습니다.
 
 ### 캐시타입에 RedisTemplate Bean 이름을 명시하는 방법
 
-위의 문제를 해결하기 위해, 캐시 타입을 추가할 때에 레디스 서버에 대한 정보를 명시하도록 하는 방식으로 진행했습니다.
-캐시타입엔 RedisServerType이라는 필드가 추가되었고, 그 안에는 해당 서버로 통하는 RedisTemplate Bean의 이름을 명시했습니다.
+위의 문제를 해결하기 위해, 캐시 타입을 추가할 때에 레디스 서버에 대한 정보를 명시하도록 하는 방식으로 진행했습니다. 이렇게 하면 캐시를 추가할 때 정확한 서버를 맵핑할 수 있습니다.
+
+캐시타입엔 RedisServerType이라는 타입의 필드가 추가되었는데, 이 타입에는 해당 서버로 연결되는 RedisTemplate Bean의 이름을 명시했습니다.
+
+```java
+public enum CacheType {
+    // 캐시타입에 레디스 서버타입 명시(마지막 인자)
+    SESSION_INFO("SessionInfo", ONE_HOUR, RedisServerType.SESSION),
+    CIGARETTE("Cigarette", ONE_DAY, RedisServerType.CACHE),
+    ...
+```
+
 ```java
 public enum RedisServerType {
     // 레디스 서버타입에 redisTemplate Bean 이름 추가(마지막 인자)
@@ -77,15 +87,7 @@ public enum RedisServerType {
 }
 ```
 
-```java
-public enum CacheType {
-    // 캐시타입에 레디스 서버타입 명시(마지막 인자)
-    SESSION_INFO("SessionInfo", ONE_HOUR, RedisServerType.SESSION),
-    CIGARETTE("Cigarette", ONE_DAY, RedisServerType.CACHE),
-    ...
-```
-
-RedisTemplateFinder에선 각 서버 타입에 지정된 redisTemplate bean 이름을 기준으로 bean을 얻어와서 map에 담아두었습니다. 그리고 조회할 땐 캐시타입에 지정된 레디스 서버 타입을 key로 맵에서 조회하는 방식을 택했습니다.
+RedisTemplateFinder에선 RedisServerType에 명시된 RedisTemplate bean 이름들을 이용해서 bean을 얻어와서 map에 담아둡니다. 그리고 findOf 메서드로 RedisTemplate을 조회할 땐, 인자로 들어온 캐시타입에 지정된 레디스 서버 타입을 key로 맵에서 조회하는 방식을 택했습니다.
 
 이 방식은 bean 이름을 정확히 기재해야하지 않으면 문제가 될 순 있지만, 캐시가 추가되었을 때 확실히 저장될 서버를 명시할 수 있다는 장점이 있어 이렇게 진행했습니다.
 ```java
@@ -93,21 +95,26 @@ RedisTemplateFinder에선 각 서버 타입에 지정된 redisTemplate bean 이�
 public class RedisTemplateFinder {
 
     private final ApplicationContext ac;
-
     private final Map<RedisServerType, RedisTemplate> redisTemplateMap = new HashMap<>();
 
     public RedisTemplateFinder(ApplicationContext ac) {
         this.ac = ac;
+        
+        // 모든 RedisServerType enum에 지정된 redisTemplateBeanName 값을 이용해 빈을 map에 저장해 놓는다.
         Arrays.stream(RedisServerType.values()).forEach(serverType -> {
             String redisTemplateBeanName = serverType.getRedisTemplateBeanName();
             RedisTemplate redisTemplate = ac.getBean(redisTemplateBeanName, RedisTemplate.class);
+            
+            // 해당 이름의 bean이 없으면 500 예외 발생
             if (redisTemplate == null)
                 throw new UnhandledServerException(String.format("redisTemplate bean name: %s에 해당하는 redisTemplate이 없습니다. " +
                         "RedisServerType의 redisTemplateBeanName 값이나, redisTemplate들의 bean 이름을 확인해주세요", redisTemplateBeanName));
+            
             redisTemplateMap.put(serverType, redisTemplate);
         });
     }
 
+    // map에서 캐시타입에 맞는 RedisTemplate bean 찾아서 반환
     public RedisTemplate findOf(CacheType cacheType) {
         return redisTemplateMap.get(cacheType.getRedisServerType());
     }
