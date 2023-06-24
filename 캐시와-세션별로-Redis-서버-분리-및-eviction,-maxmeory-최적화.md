@@ -85,7 +85,7 @@ public enum CacheType {
     ...
 ```
 
-RedisTemplateFinder에선 map을 생성해서 서버 타입 별로 RedisTemplate 빈들을 map에 담아두고, 캐시타입에 지정된 레디스 서버 타입을 기반으로 맵에서 조회하는 방식을 택했습니다.
+RedisTemplateFinder에선 각 서버 타입에 지정된 redisTemplate bean 이름을 기준으로 bean을 얻어와서 map에 담아두었습니다. 그리고 조회할 땐 캐시타입에 지정된 레디스 서버 타입을 key로 맵에서 조회하는 방식을 택했습니다.
 
 이 방식은 bean 이름을 정확히 기재해야하지 않으면 문제가 될 순 있지만, 캐시가 추가되었을 때 확실히 저장될 서버를 명시할 수 있다는 장점이 있어 이렇게 진행했습니다.
 ```java
