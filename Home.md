@@ -30,7 +30,7 @@
     - StompSubProtocolErrorHandler로 소켓 통신 용 ControllerAdvice 밖 예외 처리
 
 ### 로직이 잘 보이고 유지보수하기 좋은 코드
-- [예외 처리](https://github.com/leehyeonmin34/dambae200/wiki/%ED%8A%B8%EB%A6%AC%EA%B5%AC%EC%A1%B0%EC%9D%98-%EB%9F%B0%ED%83%80%EC%9E%84-%EC%98%88%EC%99%B8%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)
+- [예외 처리 및 일관된 응답 형태](https://github.com/leehyeonmin34/dambae200/wiki/%ED%8A%B8%EB%A6%AC%EA%B5%AC%EC%A1%B0%EC%9D%98-%EB%9F%B0%ED%83%80%EC%9E%84-%EC%98%88%EC%99%B8%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)
     - 트리구조의 런타임 예외 상속 적극 활용
     - ControllerAdvice, ExceptionHandler 활용
     - 성공, 실패 모두 일정한 HTTP 응답 형태
