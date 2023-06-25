@@ -1,5 +1,12 @@
+> ### 요약
+> Self-Invocation 문제 때문에 @Cacheable 대신 직접 캐시모듈을 만들어 사용했습니다. look-aside 전략으로 캐시와 DB를 조회하는 getCacheOrLoad 메서드를 예로 들자면 캐시타입(이름)과 캐시키, DB 조회 함수를 인자로 받습니다. 인자로 받은 캐시타입과 키를 기반으로 레디스 캐시키를 생성해서 캐시를 먼저 조회해보고, 캐시가 없으면 인자로 받은 DB 조회 로직으로 DB를 조회합니다. DB를 조회 로직의 대부분은 Repository를 이용해 findById로 조회하기 때문에 Repository 빈을 주입받아 DB를 조회할 수도 있지만, DB를 조회하는 방법에 유연성을 주기 위해 DB 조회 함수를 인자로 받는 방식을 택했습니다. 
+> 
+> Entity의 id를 이용해 캐시와 DB를 조작하는 것은 범용적으로 쓰이는 로직이기 때문에, 이런 부분은 더 간결하게 쓸 수 있게끔 한 번 더 CacheableRepository라는 클래스로 감싸고 CacheType, JpaRepository 등 도메인 특화 필드를 주입하는 식으로 만들었습니다.
+> 
+> enum을 이용해 캐시이름과 TTL 등을 쉽게 관리했고, 대부분의 경우 레디스 캐시키를 ```CacheName::entityId``` 형식으로 만듬으로써 관리하기 쉽게 했습니다.
+
 # @Cacheable 대신 RedisTemplate을 이용한 캐시 모듈
-캐시는 Look-aside, Write-through, flush(캐시를 DB에 적용) 등, DB와 함께 사용되어 다양한 전략으로 활용될 수 있습니다. @Cacheable 방식은 캐시 활용방식이 유연하지 않고, AOP의 Self-Invocation 문제도 있고, 해당 로직이 숨겨지게 되어 동료 개발자로 하여금 실수를 유발할 수 있을 것이라 생각되어 사용하지 않았습니다. 대신 RedisTemplate을 이용해서  Look-aside, Write-through, flush 등의 동작을 지원하는 캐시모듈을 만들었고 이를 앱 전반에서 사용했습니다. 
+캐시는 Look-aside, Write-through, flush(캐시를 DB에 적용) 등, DB와 함께 사용되어 다양한 전략으로 활용될 수 있습니다. @Cacheable 방식은 캐시 활용방식이 유연하지 않고, AOP의 Self-Invocation 문제도 있고, 해당 로직이 숨겨지게 되어 동료 개발자로 하여금 실수를 유발할 수 있을 것이라 생각되어 사용하지 않았습니다. 대신 RedisTemplate을 이용해서  Look-aside, Write-through, flush 등의 동작을 지원하는 캐시모듈을 만들었고 이를 앱 전반에서 사용했습니다.
 
 ## DB 로직은 함수형 인자로 전달
 look-aside는 캐시를 먼저 조회한 뒤, 캐시가 없을 시 DB를 조회하는 로직인데, DB를 조회하는 로직을 어떻게 짜야할 지 고민이 있었습니다. 처음엔 Repository 인스턴스를 캐시모듈에 주입해서 findById 메서드를 호출하도록하면 될까 싶었는데, 꼭 findById가 아닌 다른 방식으로 데이터를 가져올 수도 있겠다 싶었습니다. 그러니까, cacheKey와 DB table과 row id가 그대로 매핑되지 않을 경우도 있고, 조회로직 앞뒤로 다른 로직이 추가적으로 들어갈 수도 있겠다 싶었습니다. 그래서 DB 관련 로직은 아래와 같이 람다식으로 전달함으로써, 사용자 측에서 유연하게 사용할 수 있도록 했습니다.
@@ -37,8 +44,8 @@ look-aside는 캐시를 먼저 조회한 뒤, 캐시가 없을 시 DB를 조회�
 ```
 <br />
 
-# 캐시모듈을 한 번 더 감싸 간결하게 사용하는 CacheableRepository 
-Entity의 id를 이용한 Look-aside 조회, write-through 삭제 등 단순한 로직들은 여러 도메인에 걸쳐서 동일하게 사용되었고, 매번 DB로직과 캐시타입 등의 인자를 넣어줘야 했습니다. 이런 부분은 좀 더 간결해질 수 있겠다 싶어서, 이런 로직은 한 번 더 CacheableRepository라는 클래스 안에 넣고, 특정 도메인의 정보를 주입 받아 빈으로 등록해서 해당 도메인의 서비스 레이어에서 더 간결하게 호출할 수 있게도 했습니다. 
+# 캐시모듈을 한 번 더 감싸 간결하게 사용하는 CacheableRepository
+Entity의 id를 이용한 Look-aside 조회, write-through 삭제 등 단순한 로직들은 여러 도메인에 걸쳐서 동일하게 사용되었고, 매번 DB로직과 캐시타입 등의 인자를 넣어줘야 했습니다. 이런 부분은 좀 더 간결해질 수 있겠다 싶어서, 이런 로직은 한 번 더 CacheableRepository라는 클래스 안에 넣고, 특정 도메인의 정보를 주입 받아 빈으로 등록해서 해당 도메인의 서비스 레이어에서 더 간결하게 호출할 수 있게도 했습니다.
 <br />
 
 [🔗 도메인 공통 인자를 받아 도메인 특화 캐시 모듈 Bean(CacheableRepository) 생성](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/service/CacheableRepository.java)
