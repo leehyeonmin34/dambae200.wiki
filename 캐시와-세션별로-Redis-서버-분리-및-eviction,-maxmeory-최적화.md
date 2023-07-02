@@ -87,36 +87,21 @@ public enum RedisServerType {
 }
 ```
 
-RedisTemplateFinder에선 RedisServerType에 명시된 RedisTemplate bean 이름들을 이용해서 bean을 얻어와서 map에 담아둡니다. 그리고 findOf 메서드로 RedisTemplate을 조회할 땐, 인자로 들어온 캐시타입에 지정된 레디스 서버 타입을 key로 맵에서 조회하는 방식을 택했습니다.
+RedisTemplateFinder에선 RedisTemplate 빈들을 주입해서 map에 담아둡니다. 그리고 findOf 메서드로 RedisTemplate을 조회할 땐, 인자로 들어온 캐시타입에 지정된 레디스 서버에 쓰이는 RedisTemplate 빈 이름을 key로 맵에서 조회하는 방식을 택했습니다.
 
-이 방식은 bean 이름을 정확히 기재해야하지 않으면 문제가 될 순 있지만, 캐시가 추가되었을 때 확실히 저장될 서버를 명시할 수 있다는 장점이 있어 이렇게 진행했습니다.
+이 방식의 단점은 캐시 서버를 추가할 때 ```RedisServerType``` enum의 ```redisTemplateBeanName``` 필드를 정확히 기재해야하지 않으면 문제가 될 순 있다는 것입니다. 하지만 캐시가 추가되었을 때 확실히 저장될 서버를 명시하도록 강제한다는 장점이 있어 이렇게 진행했습니다.
+
 ```java
 @Component
+@RequiredArgsConstructor
 public class RedisTemplateFinder {
 
-    private final ApplicationContext ac;
-    private final Map<RedisServerType, RedisTemplate> redisTemplateMap = new HashMap<>();
-
-    public RedisTemplateFinder(ApplicationContext ac) {
-        this.ac = ac;
-        
-        // 모든 RedisServerType enum에 지정된 redisTemplateBeanName 값을 이용해 빈을 map에 저장해 놓는다.
-        Arrays.stream(RedisServerType.values()).forEach(serverType -> {
-            String redisTemplateBeanName = serverType.getRedisTemplateBeanName();
-            RedisTemplate redisTemplate = ac.getBean(redisTemplateBeanName, RedisTemplate.class);
-            
-            // 해당 이름의 bean이 없으면 500 예외 발생
-            if (redisTemplate == null)
-                throw new UnhandledServerException(String.format("redisTemplate bean name: %s에 해당하는 redisTemplate이 없습니다. " +
-                        "RedisServerType의 redisTemplateBeanName 값이나, redisTemplate들의 bean 이름을 확인해주세요", redisTemplateBeanName));
-            
-            redisTemplateMap.put(serverType, redisTemplate);
-        });
-    }
+    // 빈 자동 주입으로 인해, key는 bean Name이다.
+    private final Map<String, RedisTemplate> redisTemplateMap;
 
     // map에서 캐시타입에 맞는 RedisTemplate bean 찾아서 반환
     public RedisTemplate findOf(CacheType cacheType) {
-        return redisTemplateMap.get(cacheType.getRedisServerType());
+        return redisTemplateMap.get(cacheType.getRedisServerType().getRedisTemplateBeanName());
     }
 
 }
