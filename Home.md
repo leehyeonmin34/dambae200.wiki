@@ -19,6 +19,7 @@
 - [nginx 적용하면서 CORS, hop by hop 헤더, 정적리소스 반환 문제 해결](https://github.com/leehyeonmin34/dambae200/wiki/nginx-%EC%A0%81%EC%9A%A9%ED%95%98%EB%A9%B4%EC%84%9C-CORS,-hop-by-hop-%ED%97%A4%EB%8D%94,-%EC%A0%95%EC%A0%81%EB%A6%AC%EC%86%8C%EC%8A%A4-%EB%B0%98%ED%99%98-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
 - [캐시와 세션별로 Redis 서버 분리 및 eviction, maxmeory 최적화](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C%EC%99%80-%EC%84%B8%EC%85%98%EB%B3%84%EB%A1%9C-Redis-%EC%84%9C%EB%B2%84-%EB%B6%84%EB%A6%AC-%EB%B0%8F-eviction,-maxmeory-%EC%B5%9C%EC%A0%81%ED%99%94)
 - [DB 레플리케이션으로 병목 완화](https://github.com/leehyeonmin34/dambae200/wiki/DB-%EB%A0%88%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9C%BC%EB%A1%9C-%EB%B3%91%EB%AA%A9-%EC%99%84%ED%99%94)
+- [성능테스트를 통한 서버 튜닝 (스케일업 아웃, 커넥션풀, 스레드풀, 레플리케이션)](https://github.com/leehyeonmin34/dambae200/wiki/%EC%84%B1%EB%8A%A5%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%9C%EB%B2%84-%ED%8A%9C%EB%8B%9D-(%EC%8A%A4%EC%BC%80%EC%9D%BC%EC%97%85-%EC%95%84%EC%9B%83,-%EC%BB%A4%EB%84%A5%EC%85%98%ED%92%80,-%EC%8A%A4%EB%A0%88%EB%93%9C%ED%92%80,-%EB%A0%88%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98))
 
 ### 소켓 통신 활용
 - [잦은 수정의 공동 편집을 이벤트 기반의 STOMP 소켓통신으로 구현](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%A6%EC%9D%80-%EC%88%98%EC%A0%95%EC%9D%98-%EA%B3%B5%EB%8F%99-%ED%8E%B8%EC%A7%91%EC%9D%84-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98%EC%9D%98-STOMP-%EC%86%8C%EC%BC%93%ED%86%B5%EC%8B%A0%EC%9C%BC%EB%A1%9C-%EA%B5%AC%ED%98%84)
