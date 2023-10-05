@@ -59,7 +59,7 @@ EXEC # 큐의 명령어 모두 실행 (다른 명령어 끼어들 수 X)
 
 <br/>
 
-하지만 MULTI와 EXEC 사이에 명령어들을 큐에 넣는 동안, 다른 클라이언트가 관련 값을 변경해버릴 수 있는 문제가 있습니다. 즉, 일관성이 부족합니다. 
+하지만 MULTI와 EXEC 사이에 명령어들을 큐에 넣는 동안, 다른 클라이언트가 관련 값을 변경해버릴 수 있는 문제가 있습니다. 즉, 일관성이 부족합니다.
 ```shell
 MULTI # 트랜잭션 시작
 
@@ -108,14 +108,14 @@ EXEC #'key'에 해당하는 값이 MULTI 했을 때와는 달라 트랜잭션이
 공식문서에서 해당 내용에 대해 설명하는 글귀입니다.
 > Spring Data Redis distinguishes between read-only and write commands in an ongoing transaction. Read-only commands, such as KEYS, are piped to a fresh (non-thread-bound) RedisConnection to allow reads. Write commands are queued by RedisTemplate and applied upon commit.
 
-> Spring Data Redis는 진행중인 트랜잭션 내의 read-only 명령과 write 명령을 구분된다. KEYS와 같은 read-only명령은 fresh(non-thread-bound) 레디스커넥션을 사용한다. Write 명령은 RedisTemplate에 의해 큐에 쌓이며 커밋 시에 반영된다.
+> Spring Data Redis는 진행중인 트랜잭션 내의 read-only 명령과 write 명령을 다르게 처리한다. KEYS와 같은 read-only명령은 fresh(non-thread-bound) 레디스커넥션을 사용한다. Write 명령은 RedisTemplate에 의해 큐에 쌓이며 커밋 시에 반영된다.
 
-테스트 시 느껴본 결과, readOnly 명령어는 큐에 쌓이지 않고 바로 실행되며, write 명령어는 큐에 쌓여있다가 @Transactional 섹션이 끝나고 commit된 후에 반영이 되는 것 같았습니다. 다른 사람들의 글을 살펴봤을 땐 @Transactional 내에서 read하면 무조건 null이 반환되는 것으로 설명되어있어, 이 부분에서 조사된 내용과 달라서 혼란이 있었는데 공식문서를 보니 아무래도 변경이 있던 것 같습니다.
+테스트 시 느껴본 결과, readOnly 명령어는 큐에 쌓이지 않고 바로 실행되며, write 명령어는 큐에 쌓여있다가 @Transactional 섹션이 끝나고 commit된 후에 반영이 되는 것 같았습니다. 다른 사람들의 블로그 글을 살펴봤을 땐 @Transactional 내에서 read하면 무조건 null이 반환되는 것으로 설명되어있어, 이 부분에서 조사된 내용과 달라서 혼란이 있었는데 공식문서를 보니 아무래도 변경이 있던 것 같습니다.
 
 반대로 redisTemplate.execute(SessionCallback) 방식은 하나의 커넥션에서 모든 명령어가 수행되기 때문에, 트랜잭션 내부에서 get을 해도 반영이 안되어 null을 반환합니다.
 > Spring Data Redis provides the SessionCallback interface for use when multiple operations need to be performed with the same connection, such as when using Redis transactions.
 
-> Spring Data Redis는 SessionCallback 인터페이스를 제공한다. 이는 트랜잭션처럼, 같은 커넥션에서 여러개의 명령어를 수행하기 위함이다. 
+> Spring Data Redis는 SessionCallback 인터페이스를 제공한다. 이는 트랜잭션처럼, 같은 커넥션에서 여러개의 명령어를 수행하기 위함이다.
 
 ## 원자성을 보장하는 다양한 방법
 
