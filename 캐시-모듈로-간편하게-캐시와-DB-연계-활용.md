@@ -1,8 +1,8 @@
 > ### 요약
-> Self-Invocation 문제 때문에 @Cacheable 대신 직접 캐시모듈을 만들어 사용했습니다. look-aside 전략으로 캐시와 DB를 조회하는 getCacheOrLoad 메서드를 예로 들자면 캐시타입(이름)과 캐시키, DB 조회 함수를 인자로 받습니다. 인자로 받은 캐시타입과 키를 기반으로 레디스 캐시키를 생성해서 캐시를 먼저 조회해보고, 캐시가 없으면 인자로 받은 DB 조회 로직으로 DB를 조회합니다. DB를 조회 로직의 대부분은 Repository를 이용해 findById로 조회하기 때문에 Repository 빈을 인자로 받아 DB를 조회할 수도 있지만, DB를 조회하는 방법에 유연성을 주기 위해 DB 조회 함수를 인자로 받는 방식을 택했습니다. 
-> 
+> Self-Invocation 문제 때문에 @Cacheable 대신 직접 캐시모듈을 만들어 사용했습니다. look-aside 전략으로 캐시와 DB를 조회하는 getCacheOrLoad 메서드를 예로 들자면 캐시타입(이름)과 캐시키, DB 조회 함수를 인자로 받습니다. 인자로 받은 캐시타입과 키를 기반으로 레디스 캐시키를 생성해서 캐시를 먼저 조회해보고, 캐시가 없으면 인자로 받은 DB 조회 로직으로 DB를 조회합니다. DB 조회 로직의 대부분은 Repository를 이용해 findById로 조회하기 때문에 Repository 빈을 인자로 받아 DB를 조회할 수도 있지만, DB를 조회하는 방법에 유연성을 주기 위해 DB 조회 함수를 인자로 받는 방식을 택했습니다.
+>
 > Entity의 id를 이용해 캐시와 DB를 조작하는 것은 범용적으로 쓰이는 로직이기 때문에, 이런 부분은 더 간결하게 쓸 수 있게끔 한 번 더 CacheableRepository라는 클래스로 감싸고 CacheType, JpaRepository 등 도메인 특화 필드를 주입하는 식으로 만들었습니다. 덕분에 JpaRepository처럼 캐시키 인자 정도만으로도 쉽게 캐시-DB 연계 로직을 수행할 수 있습니다.
-> 
+>
 > enum을 이용해 캐시이름과 TTL 등을 쉽게 관리했고, 대부분의 경우 레디스 캐시키를 ```CacheName::entityId``` 형식으로 만듬으로써 관리하기 쉽게 했습니다.
 
 # @Cacheable 대신 RedisTemplate을 이용한 캐시 모듈
@@ -98,7 +98,7 @@ Cigarette cigarette = cigaretteCacheableRepository.getCacheOrLoad(id);
 @Cacheable의 경우, 레디스 접근이 RedisCache에 의해 이뤄지고 여기 쓰이는 설정값들은 RedisCacheManager에서 설정할 수 있습니다. 캐시 이름과 함께 TTL을 지정해줄 수가 있는데, 이러면 'key'라는 키로 캐시를 저장할 때 자동적으로 키 앞에 캐시 이름을 붙여 ```CacheName::key```로 캐시키를 만들어줍니다. 하지만 저는 Cacheable 말고 RedisTemplate을 사용했고, 이는 RedisManager의 설정에 영향을 받지 않아, 캐시 이름과 TTL을 글로벌하게 설정해줄 수 없었습니다. 그렇다고 캐시모듈 메서드를 매번 호출할 때마다 캐시 키와 TTL을 생성해서 넘겨주는 건 문제라고 생각했습니다.
 
 ## 해결
-캐시의 이름과 TTL을 관리하는 [CacheType](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/config/CacheType.java)이라는 Enum을 만들고, 캐시 모듈의 메서드는 CacheType값을 인자로 전달받아, 캐시 모듈 내부에서 redisTemplate을 호출할 때 CacheType enum 안의 캐시 이름 값과 TTL 값을 사용함으로써, 캐시 모듈을 사용하는 사용자는 캐시 이름과 TTL을 신경쓰지 않아도 되게 했습니다.
+캐시의 이름과 TTL을 관리하는 [CacheType](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/config/CacheType.java) 이라는 Enum을 만들고, 캐시 모듈의 메서드는 CacheType값을 인자로 전달받아, 캐시 모듈 내부에서 redisTemplate을 호출할 때 CacheType enum 안의 캐시 이름 값과 TTL 값을 사용함으로써, 캐시 모듈을 사용하는 사용자는 캐시 이름과 TTL을 신경쓰지 않아도 되게 했습니다.
 
 ```java
 @Getter
