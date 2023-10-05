@@ -8,7 +8,7 @@
 이 프로젝트에선 캐시에 접근할 때 제가 정의한 [캐시모듈](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/service/CacheModule.java) 을 사용하는데, 캐시를 저장할 땐 엔티티를 DTO로, 캐시를 불러올 땐 엔티티로 변환하는 로직을 추가했습니다. (DTO 그대로 저장하거나 불러오는 메서드도 존재)
 
 # 리플렉션으로 DTO/Entity 변환
-[캐시 모듈](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/service/CacheModule.java) 에선 키와 값 등 대부분의 인자 타입을 제네릭을 사용하고 있었습니다. DTO/Entity의 양방향 변환 메서드는 엔티티가 아닌 DTO [(예시)](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/domain/sessionInfo/dto/SessionInfoDto.java) 에 위치하는데 제네릭을 사용하는 캐시 모듈에서는 DTO의 타입을 모르니 이 변환 메서드를 호출할 방법이 없었습니다. DTO가 변환 메서드를 정의한 인터페이스를 구현하자니 각 DTO 내에서 static하게 선언할 수 없었고, non-static하게 구현하자니 변환메서드를 사용하기 위해 DTO를 인스턴스화해야하는 불편함이 있었습니다. 
+[캐시 모듈](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/service/CacheModule.java) 에선 키와 값 등 대부분의 인자 타입을 제네릭을 사용하고 있었습니다. DTO/Entity의 양방향 변환 메서드는 엔티티가 아닌 DTO [(예시)](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/domain/sessionInfo/dto/SessionInfoDto.java) 에 위치하는데, 제네릭을 사용하는 캐시 모듈에서는 DTO의 타입을 모르니 이 변환 메서드를 호출할 방법이 없었습니다. 변환 메서드를 정의한 인터페이스를 만들어 각 DTO가 이를 구현하자니, 각 DTO 내에서 static하게 구현할 수 없었고, non-static하게 구현하자니 변환메서드를 사용하기 위해 DTO를 인스턴스화해야하는 불편함이 있었습니다.
 
 그래서 [DtoConverter](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/common/dto/DtoConverter.java) 클래스에서 DTO와 엔티티 클래스를 입력받고 변환 메서드를 리플렉션으로 적절한 변환 메서드를 호출하는 방식을 사용했습니다.
 
