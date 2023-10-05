@@ -97,3 +97,18 @@ public class EmbeddedDataSourceConfiguration implements BeanClassLoaderAware {
 
 # 성능 향상
 성능 저하의 원인이 DB 병목인줄 모르고 이것저것 시도하며 성능 테스트하다가 레플리케이션을 시도하다보니 레플리케이션 적용 전의 TPS는 잘 모르겠지만, 마지막으로 TPS를 쟀을 때 793이었는데, 레플리케이션 후에 측정했을 때 4061로 크게 상승했습니다.
+
+# 커넥션풀 조정
+지금까지는 커넥션풀을 임의로 300으로 지정하고 진행했는데, 이미 최적인지 모르겠고, master DB 서버와 slave DB 서버에 필요한 커넥션풀 크기도 다를 것 같아서 여러가지로 진행해보았습니다.
+
+| master CP | slave CP | TPS    |
+|:---------:|:--------:|:-------|
+|    100    |   300    | 2894   |
+|    200    |   200    | 1806   |
+|    300    |   300    | 4096 ✨ |
+|    350    |   350    | 3951   |
+|     300   | 400      | 3939   |
+
+master와 slave 모두 커넥션풀 크기를 300으로 했을 때 제일 높은 TPS를 얻을 수 있었습니다.
+
+[레플리케이션을 포함한 성능테스트를 통한 튜닝 과정](https://github.com/leehyeonmin34/dambae200/wiki/%EC%84%B1%EB%8A%A5%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%9C%EB%B2%84-%ED%8A%9C%EB%8B%9D-(%EC%8A%A4%EC%BC%80%EC%9D%BC%EC%97%85-%EC%95%84%EC%9B%83,-%EC%BB%A4%EB%84%A5%EC%85%98%ED%92%80,-%EC%8A%A4%EB%A0%88%EB%93%9C%ED%92%80,-%EB%A0%88%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98))
