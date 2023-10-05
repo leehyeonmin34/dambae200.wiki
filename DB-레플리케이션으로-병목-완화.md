@@ -91,3 +91,9 @@ public class EmbeddedDataSourceConfiguration implements BeanClassLoaderAware {
 그럼 위에서 제가 만든 최종 DataSource를 @Primary로 지정하면, DataSourceAutoConfiguration에서 해당 DataSource 빈 1개를 기준으로 자동설정을 진행함을 이해할 수 있었습니다.
 
 그래서 DataSourceAutoConfiguration을 다시 활성화시킨 뒤 DataSource를 @Primary로 지정해주었고, 정상적으로 작동하는 것을 확인했습니다.
+
+# Slave 서버 스케일업
+처음엔 master와 slave 서버 모두 1vCPU/2GB RAM으로 구성했는데, slave 서버의 CPU 이용률이 포화되어 8vCPU 8GM RAM으로 올려주었더니 CPU 이용률이 188%에 머물렀습니다. 
+
+# 성능 향상
+성능 저하의 원인이 DB 병목인줄 모르고 이것저것 시도하며 성능 테스트하다가 레플리케이션을 시도하다보니 레플리케이션 적용 전의 TPS는 잘 모르겠지만, 마지막으로 TPS를 쟀을 때 793이었는데, 레플리케이션 후에 측정했을 때 4061로 크게 상승했습니다.
