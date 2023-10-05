@@ -8,7 +8,7 @@
     - [캐시에 저장-로드할 때 리플렉션으로 DTO-Entity 변환](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C%EC%97%90-%EC%A0%80%EC%9E%A5-%EB%A1%9C%EB%93%9C%ED%95%A0-%EB%95%8C-%EB%A6%AC%ED%94%8C%EB%A0%89%EC%85%98%EC%9C%BC%EB%A1%9C-DTO%E2%80%90Entity-%EB%B3%80%ED%99%98)
 - DB 서버와의 통신 최소화
   - [DB 병목 지양을 위한 N + 1 쿼리 지양](https://github.com/leehyeonmin34/dambae200/wiki/JPA%EC%9D%98-%ED%8A%B9%EC%84%B1%EC%9D%84-%EC%9D%B4%ED%95%B4%ED%95%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
-  - [DB 락 최소화를 위한 @Transational 최소화](https://github.com/leehyeonmin34/dambae200/wiki/JPA%EC%9D%98-%ED%8A%B9%EC%84%B1%EC%9D%84-%EC%9D%B4%ED%95%B4%ED%95%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
+  - [DB 락 최소화를 위한 @Transational 최소화](https://github.com/leehyeonmin34/dambae200/wiki/DB-%EB%9D%BD-%EC%B5%9C%EC%86%8C%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%9C-@Transactional-%EC%B5%9C%EC%86%8C%ED%99%94)
   - [코드 수준의 동적 스케줄러로 캐시에서 DB로 Write-Back](https://github.com/leehyeonmin34/dambae200/wiki/%EB%8F%99%EC%A0%81-%EC%8A%A4%EC%BC%80%EC%A4%84%EB%A7%81%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%BA%90%EC%8B%9C-Write-back%EC%9C%BC%EB%A1%9C-DB-%ED%86%B5%EC%8B%A0-%ED%9A%9F%EC%88%98-%EC%A4%84%EC%9D%B4%EA%B8%B0)
   - [Redis Pipeline으로 Bulk Insert 시 네트워크 병목 개선](https://github.com/leehyeonmin34/dambae200/wiki/Redis-Pipeline%EC%9C%BC%EB%A1%9C-Bulk-Insert-%EC%8B%9C-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%B3%91%EB%AA%A9-%EA%B0%9C%EC%84%A0)
 
