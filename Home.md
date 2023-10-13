@@ -1,27 +1,6 @@
 # 문제 해결 사례
-### 캐시 & Redis
-
-[🔗 서버 부하를 줄이기 위해 캐싱 서버 적극 활용](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%90%EC%A3%BC-%EC%93%B0%EC%9D%B4%EB%8A%94-%EC%A0%95%EB%B3%B4%EB%8A%94-%EC%BA%90%EC%8B%9C%EB%A1%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
-
-[🔗 간편하게 캐시와 DB를 연계 활용하는 모듈 제작 🔥](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C-%EB%AA%A8%EB%93%88%EB%A1%9C-%EA%B0%84%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%BA%90%EC%8B%9C%EC%99%80-DB-%EC%97%B0%EA%B3%84-%ED%99%9C%EC%9A%A9)
-
-[🔗 원자성을 위해 Redis에 @Transactional 적용하기](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9B%90%EC%9E%90%EC%84%B1%EC%9D%84-%EC%9C%84%ED%95%B4-Redis%EC%97%90-@Transactional-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0)
-
-[🔗 쓰기스큐 방지를 위해 분산락 AOP 제작](https://github.com/leehyeonmin34/dambae200/wiki/%EC%93%B0%EA%B8%B0%EC%8A%A4%ED%81%90-%EB%B0%A9%EC%A7%80%EB%A5%BC-%EC%9C%84%ED%95%B4-%EB%B6%84%EC%82%B0%EB%9D%BD-AOP-%EC%A0%81%EC%9A%A9)
-
-[🔗 캐시에 저장-로드할 때 리플렉션으로 DTO-Entity 변환](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C%EC%97%90-%EC%A0%80%EC%9E%A5-%EB%A1%9C%EB%93%9C%ED%95%A0-%EB%95%8C-%EB%A6%AC%ED%94%8C%EB%A0%89%EC%85%98%EC%9C%BC%EB%A1%9C-DTO%E2%80%90Entity-%EB%B3%80%ED%99%98)
-
-### DB 서버와의 통신 최소화
-[🔗 DB 병목 지양을 위한 N + 1 쿼리 지양](https://github.com/leehyeonmin34/dambae200/wiki/JPA%EC%9D%98-%ED%8A%B9%EC%84%B1%EC%9D%84-%EC%9D%B4%ED%95%B4%ED%95%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
-
-[🔗 DB 락 최소화를 위한 @Transational 최소화](https://github.com/leehyeonmin34/dambae200/wiki/DB-%EB%9D%BD-%EC%B5%9C%EC%86%8C%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%9C-@Transactional-%EC%B5%9C%EC%86%8C%ED%99%94)
-
-[🔗 코드 수준의 동적 스케줄러로 캐시에서 DB로 Write-Back](https://github.com/leehyeonmin34/dambae200/wiki/%EB%8F%99%EC%A0%81-%EC%8A%A4%EC%BC%80%EC%A4%84%EB%A7%81%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%BA%90%EC%8B%9C-Write-back%EC%9C%BC%EB%A1%9C-DB-%ED%86%B5%EC%8B%A0-%ED%9A%9F%EC%88%98-%EC%A4%84%EC%9D%B4%EA%B8%B0)
-
-[🔗 Redis Pipeline으로 Bulk Insert 시 네트워크 병목 개선](https://github.com/leehyeonmin34/dambae200/wiki/Redis-Pipeline%EC%9C%BC%EB%A1%9C-Bulk-Insert-%EC%8B%9C-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%B3%91%EB%AA%A9-%EA%B0%9C%EC%84%A0)
-
   
-### 서버 확장, 대용량 트래픽과 운영을 고려한 방식
+## 서버 확장, 대용량 트래픽과 운영을 고려한 방식
 [🔗 세션 정보를 Http 세션이 아닌 DB와 캐시에 저장](https://github.com/leehyeonmin34/dambae200/wiki/%EC%84%9C%EB%B2%84-Scale-out%EC%97%90-%EB%8C%80%EB%B9%84%ED%95%9C-%EC%84%B8%EC%85%98-%EA%B4%80%EB%A6%AC-(DB-%EC%B0%B8%EC%A1%B0-%EB%B0%A9%EC%8B%9D))
 
 [🔗 Jenkins와 Docker, nginx를 이용한 자동 무중단 배포 🔥](https://github.com/leehyeonmin34/dambae200/wiki/Jenkins%EC%99%80-Docker,-nginx%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EC%9E%90%EB%8F%99-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC)
@@ -34,7 +13,7 @@
 
 [🔗 성능테스트를 통한 서버 튜닝 (스케일업 아웃, 커넥션풀, 스레드풀, 레플리케이션) 🔥](https://github.com/leehyeonmin34/dambae200/wiki/%EC%84%B1%EB%8A%A5%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%9C%EB%B2%84-%ED%8A%9C%EB%8B%9D-(%EC%8A%A4%EC%BC%80%EC%9D%BC%EC%97%85-%EC%95%84%EC%9B%83,-%EC%BB%A4%EB%84%A5%EC%85%98%ED%92%80,-%EC%8A%A4%EB%A0%88%EB%93%9C%ED%92%80,-%EB%A0%88%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98))
 
-### 소켓 통신 활용
+## 소켓 통신 활용
 
 [🔗 잦은 수정의 공동 편집을 이벤트 기반의 STOMP 소켓통신으로 구현](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%A6%EC%9D%80-%EC%88%98%EC%A0%95%EC%9D%98-%EA%B3%B5%EB%8F%99-%ED%8E%B8%EC%A7%91%EC%9D%84-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98%EC%9D%98-STOMP-%EC%86%8C%EC%BC%93%ED%86%B5%EC%8B%A0%EC%9C%BC%EB%A1%9C-%EA%B5%AC%ED%98%84)
 
@@ -48,7 +27,29 @@
     - ChannelInterceptor로 소켓 통신 권한 검사
     - StompSubProtocolErrorHandler로 소켓 통신 용 ControllerAdvice 밖 예외 처리
 
-### 로직이 잘 보이고 유지보수하기 좋은 코드
+## 캐시 & Redis
+
+[🔗 서버 부하를 줄이기 위해 캐싱 서버 적극 활용](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%90%EC%A3%BC-%EC%93%B0%EC%9D%B4%EB%8A%94-%EC%A0%95%EB%B3%B4%EB%8A%94-%EC%BA%90%EC%8B%9C%EB%A1%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
+
+[🔗 간편하게 캐시와 DB를 연계 활용하는 모듈 제작 🔥](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C-%EB%AA%A8%EB%93%88%EB%A1%9C-%EA%B0%84%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%BA%90%EC%8B%9C%EC%99%80-DB-%EC%97%B0%EA%B3%84-%ED%99%9C%EC%9A%A9)
+
+[🔗 원자성을 위해 Redis에 @Transactional 적용하기](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9B%90%EC%9E%90%EC%84%B1%EC%9D%84-%EC%9C%84%ED%95%B4-Redis%EC%97%90-@Transactional-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0)
+
+[🔗 쓰기스큐 방지를 위해 분산락 AOP 제작](https://github.com/leehyeonmin34/dambae200/wiki/%EC%93%B0%EA%B8%B0%EC%8A%A4%ED%81%90-%EB%B0%A9%EC%A7%80%EB%A5%BC-%EC%9C%84%ED%95%B4-%EB%B6%84%EC%82%B0%EB%9D%BD-AOP-%EC%A0%81%EC%9A%A9)
+
+[🔗 캐시에 저장-로드할 때 리플렉션으로 DTO-Entity 변환](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C%EC%97%90-%EC%A0%80%EC%9E%A5-%EB%A1%9C%EB%93%9C%ED%95%A0-%EB%95%8C-%EB%A6%AC%ED%94%8C%EB%A0%89%EC%85%98%EC%9C%BC%EB%A1%9C-DTO%E2%80%90Entity-%EB%B3%80%ED%99%98)
+
+## DB 서버와의 통신 최소화
+[🔗 DB 병목 지양을 위한 N + 1 쿼리 지양](https://github.com/leehyeonmin34/dambae200/wiki/JPA%EC%9D%98-%ED%8A%B9%EC%84%B1%EC%9D%84-%EC%9D%B4%ED%95%B4%ED%95%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
+
+[🔗 DB 락 최소화를 위한 @Transational 최소화](https://github.com/leehyeonmin34/dambae200/wiki/DB-%EB%9D%BD-%EC%B5%9C%EC%86%8C%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%9C-@Transactional-%EC%B5%9C%EC%86%8C%ED%99%94)
+
+[🔗 코드 수준의 동적 스케줄러로 캐시에서 DB로 Write-Back](https://github.com/leehyeonmin34/dambae200/wiki/%EB%8F%99%EC%A0%81-%EC%8A%A4%EC%BC%80%EC%A4%84%EB%A7%81%EC%9D%84-%ED%86%B5%ED%95%9C-%EC%BA%90%EC%8B%9C-Write-back%EC%9C%BC%EB%A1%9C-DB-%ED%86%B5%EC%8B%A0-%ED%9A%9F%EC%88%98-%EC%A4%84%EC%9D%B4%EA%B8%B0)
+
+[🔗 Redis Pipeline으로 Bulk Insert 시 네트워크 병목 개선](https://github.com/leehyeonmin34/dambae200/wiki/Redis-Pipeline%EC%9C%BC%EB%A1%9C-Bulk-Insert-%EC%8B%9C-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%B3%91%EB%AA%A9-%EA%B0%9C%EC%84%A0)
+
+
+## 로직이 잘 보이고 유지보수하기 좋은 코드
 [🔗 예외 처리 및 일관된 응답 형태](https://github.com/leehyeonmin34/dambae200/wiki/%ED%8A%B8%EB%A6%AC%EA%B5%AC%EC%A1%B0%EC%9D%98-%EB%9F%B0%ED%83%80%EC%9E%84-%EC%98%88%EC%99%B8%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)
     - 트리구조의 런타임 예외 상속 적극 활용
     - ControllerAdvice, ExceptionHandler 활용
