@@ -9,8 +9,6 @@
 
 [🔗 nginx 적용하면서 CORS, hop by hop 헤더, 정적리소스 반환 문제 해결](https://github.com/leehyeonmin34/dambae200/wiki/nginx-%EC%A0%81%EC%9A%A9%ED%95%98%EB%A9%B4%EC%84%9C-CORS,-hop-by-hop-%ED%97%A4%EB%8D%94,-%EC%A0%95%EC%A0%81%EB%A6%AC%EC%86%8C%EC%8A%A4-%EB%B0%98%ED%99%98-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
 
-[🔗 캐시와 세션별로 Redis 서버 분리 및 eviction, maxmeory 최적화](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C%EC%99%80-%EC%84%B8%EC%85%98%EB%B3%84%EB%A1%9C-Redis-%EC%84%9C%EB%B2%84-%EB%B6%84%EB%A6%AC-%EB%B0%8F-eviction,-maxmeory-%EC%B5%9C%EC%A0%81%ED%99%94)
-
 [🔗 DB 레플리케이션으로 병목 완화](https://github.com/leehyeonmin34/dambae200/wiki/DB-%EB%A0%88%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9C%BC%EB%A1%9C-%EB%B3%91%EB%AA%A9-%EC%99%84%ED%99%94)
 
 [🔗 성능테스트를 통한 서버 튜닝 (스케일업 아웃, 커넥션풀, 스레드풀, 레플리케이션) 🔥](https://github.com/leehyeonmin34/dambae200/wiki/%EC%84%B1%EB%8A%A5%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%84%9C%EB%B2%84-%ED%8A%9C%EB%8B%9D-(%EC%8A%A4%EC%BC%80%EC%9D%BC%EC%97%85-%EC%95%84%EC%9B%83,-%EC%BB%A4%EB%84%A5%EC%85%98%ED%92%80,-%EC%8A%A4%EB%A0%88%EB%93%9C%ED%92%80,-%EB%A0%88%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98))
@@ -46,6 +44,8 @@
 [🔗 쓰기스큐 방지를 위해 분산락 AOP 제작](https://github.com/leehyeonmin34/dambae200/wiki/%EC%93%B0%EA%B8%B0%EC%8A%A4%ED%81%90-%EB%B0%A9%EC%A7%80%EB%A5%BC-%EC%9C%84%ED%95%B4-%EB%B6%84%EC%82%B0%EB%9D%BD-AOP-%EC%A0%81%EC%9A%A9)
 
 [🔗 캐시에 저장-로드할 때 리플렉션으로 DTO-Entity 변환](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C%EC%97%90-%EC%A0%80%EC%9E%A5-%EB%A1%9C%EB%93%9C%ED%95%A0-%EB%95%8C-%EB%A6%AC%ED%94%8C%EB%A0%89%EC%85%98%EC%9C%BC%EB%A1%9C-DTO%E2%80%90Entity-%EB%B3%80%ED%99%98)
+
+[🔗 캐시와 세션별로 Redis 서버 분리 및 eviction, maxmeory 최적화](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C%EC%99%80-%EC%84%B8%EC%85%98%EB%B3%84%EB%A1%9C-Redis-%EC%84%9C%EB%B2%84-%EB%B6%84%EB%A6%AC-%EB%B0%8F-eviction,-maxmeory-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 <br />
   
