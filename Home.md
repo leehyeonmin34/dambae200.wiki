@@ -1,5 +1,6 @@
 # 문제 해결 사례
 ### 캐시 & Redis
+
 - [🔗 서버 부하를 줄이기 위해 캐싱 서버 적극 활용](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%90%EC%A3%BC-%EC%93%B0%EC%9D%B4%EB%8A%94-%EC%A0%95%EB%B3%B4%EB%8A%94-%EC%BA%90%EC%8B%9C%EB%A1%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
 - [🔗 간편하게 캐시와 DB를 활용하는 모듈 제작](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C-%EB%AA%A8%EB%93%88%EB%A1%9C-%EA%B0%84%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%BA%90%EC%8B%9C%EC%99%80-DB-%EC%97%B0%EA%B3%84-%ED%99%9C%EC%9A%A9)
 - [🔗 원자성을 위해 Redis에 @Transactional 적용하기](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9B%90%EC%9E%90%EC%84%B1%EC%9D%84-%EC%9C%84%ED%95%B4-Redis%EC%97%90-@Transactional-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0)
