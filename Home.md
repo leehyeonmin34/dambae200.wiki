@@ -23,9 +23,9 @@
 
 [🔗 비지니스 예외 발생 시 소켓 연결 유지하며 예외 메시지 발송](https://github.com/leehyeonmin34/dambae200/wiki/%EB%9E%98%ED%8D%BC-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%B4-%ED%95%98%EB%82%98%EC%9D%98-%EC%BD%94%EB%93%9C%EB%A1%9C-HTTP,-%EC%86%8C%EC%BC%93-%EC%98%88%EC%99%B8-%EB%AA%A8%EB%91%90-%EC%B2%98%EB%A6%AC)
 
-[🔗 Channel Interceptor를 활용한 권한 체크 및 예외 처리](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B6%8C%ED%95%9C-%EA%B2%80%EC%82%AC%EC%99%80-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)
-    - ChannelInterceptor로 소켓 통신 권한 검사
-    - StompSubProtocolErrorHandler로 소켓 통신 용 ControllerAdvice 밖 예외 처리
+[🔗 Channel Interceptor를 활용한 권한 체크 및 예외 처리](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B6%8C%ED%95%9C-%EA%B2%80%EC%82%AC%EC%99%80-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)    
+- ChannelInterceptor로 소켓 통신 권한 검사
+- StompSubProtocolErrorHandler로 소켓 통신 용 ControllerAdvice 밖 예외 처리
 
 ## 캐시 & Redis
 
