@@ -17,6 +17,8 @@ nginx의 리버스프록싱 기능을 통해 blue-green 무중단 배포를 할 
 
 그래서 nginx측에 preflight(OPTIONS 메서드) 요청이 오면 CORS를 허용하는 설정을 추가함으로써 문제를 해결했습니다.
 
+<img width="1117" alt="image" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/1869e521-9ff5-46ca-99d6-57a2700c32f8">
+
 ```
 location /api {
     
@@ -43,6 +45,8 @@ location /api {
 >
 > 그리고 HTTP의 단기 연결과 달리 WebSocket은 오래 지속되기 때문에, 리버스 프록시는 연결을 닫지 않고 열린 상태로 유지하는 것을 허용해야 합니다. 그래서 Connection 헤더로 Upgrade 커넥션임을 명시함으로써 연결을 유지합니다.
 
+
+<img width="972" alt="image" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/131c1c6a-1034-4d63-90bb-dfc2341006e3">
 
 ```
 # 소켓 요청 url에 대해
@@ -84,6 +88,10 @@ location / {
             try_files $uri $uri/ /index.html;
         }
 ```
+
+<img width="925" alt="image" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/d3dfd17b-c41c-43d0-a682-08117e14dc1b">
+
+
 
 # nginx.conf 전문
 ```
