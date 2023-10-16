@@ -1,5 +1,5 @@
 > ### 요약
-> DB 병목을 완화하기 위해 레플리케이션을 적용했습니다. 각 DB별로 DataSource 빈을 등록하고, AbstractRoutingDatasource를 이용해 트랜잭션의 readOnly 여부에 따라 DataSource를 동적으로 선택하도록 했습니다. 그리고 LazyConnectionDataSourceProxy를 사용함으로써 DataSource와 커넥션을 얻기 전에 미리 트랜잭션과의 동기화해서 AbstractRoutingDatasource에서 트랜잭션 정보를 제대로 불러와 적절한 DataSource를 선택하도록 했습니다. 이 과정에서 DataSource 타입의 빈들이 여러 개 생성되었는데, 여러 설정들이 추가된 최종 DataSource 빈을 @Primary로 지정해서, DataSourceAutoConfiguration에서 1개의 메인 빈으로 인식할 수 있도록 해서 자동설정이 정상적으로 이뤄지게끔 했습니다.
+> DB 병목을 완화하기 위해 레플리케이션을 적용했습니다. 각 DB별로 DataSource 빈을 등록하고, AbstractRoutingDatasource를 이용해 트랜잭션의 readOnly 여부에 따라 DataSource를 동적으로 선택하도록 했습니다. 그리고 LazyConnectionDataSourceProxy를 사용함으로써 DB 커넥션을 얻기 전에 미리 트랜잭션 정보를 동기화해서 적절한 DataSource를 선택하도록 했습니다. 이 과정에서 DataSource 타입의 빈들이 여러 개 생성되었는데, 여러 설정들이 추가된 최종 DataSource 빈을 @Primary로 지정해서, DataSourceAutoConfiguration에서 1개의 메인 빈으로 인식할 수 있도록 해서 자동설정이 정상적으로 이뤄지게끔 했습니다.
 
 <img width="555" alt="스크린샷 2023-06-25 오후 1 33 48" src="https://github.com/leehyeonmin34/dambae200/assets/66104031/f18a4dbd-5101-4fc0-a674-87199bd51c48">
 
@@ -9,10 +9,10 @@
 
 > ### 레플리케이션이란?
 >
-> 쿼리의 대부분은 읽기 쿼리인데, 읽기 전용 DB를 따로 둠으로써 성능을 향상시키는 방식. 읽기쿼리는 replica DB로 보내고, 쓰기 쿼리는 primary DB으로 보내며, 새 내용이 replica로 보내져 두 DB 사이의 일관성을 유지합니다.
+> 읽기 전용 DB를 추가함으로써 성능을 향상시키는 방식입니다. 읽기쿼리는 replica DB로 보내고, 쓰기 쿼리는 primary DB으로 보내며, 새 내용이 replica로 보내져 두 DB 사이의 일관성을 유지합니다. 대부분의 쿼리가 조회쿼리이기 때문에 replica를 여러개 두거나 스케일업을 하기도 합니다.
 
 # readOnly에 따라 DataSource를 동적으로 결정
-각 DB별로 다른 설정 값을 가진 DataSource 빈을 등록했습니다. 어떤 DataSource를 사용할지를 서비스 코드에서 정하게 되면 코드가 너무 복잡해지고 DB 클러스터를 구성함에 있어 관리가 어려워질 것 같았습니다. 그래서 AbstractRoutingDatasource 추상클래스를 상속해 트랜잭션이 ReadOnly라면 slave DataSource를, 아니라면 master DataSource를 쓰도록 동적으로 결정하도록 구현했습니다.
+각 DB별로 다른 설정 값을 가진 DataSource 빈을 등록했습니다. 어떤 DataSource를 사용할지를 서비스 코드에서 개발자가 일일이 정하게 되면 코드가 너무 복잡해지고 DB 클러스터를 구성함에 있어 관리가 어려워질 것 같았습니다. 그래서 AbstractRoutingDatasource 추상클래스를 상속해 트랜잭션이 ReadOnly라면 slave DataSource를, 아니라면 master DataSource를 쓰도록 동적으로 결정하도록 구현했습니다.
 
 [🔗 코드](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/common/config/data_source/ReplicationRoutingDataSource.java)
 ```java
@@ -24,7 +24,7 @@ protected Object determineCurrentLookupKey() {
 ```
 
 # DataSource와의 Connection을 Lazy하게 생성
-Spring에서 DataSource와의 커넥션을 형성하는 과정은 다음과 같습니다.
+원래 Spring에서 DataSource와의 커넥션을 형성하는 과정은 다음과 같습니다.
 
 >트랜잭션에 진입하는 순간 → TransactionManager 선택 → DataSource와의 Connection 획득 → 트랜잭션 동기화
 
@@ -39,14 +39,10 @@ Spring에서 DataSource와의 커넥션을 형성하는 과정은 다음과 같�
 # DataSourceAutoConfiguration을 비활성화 해야할까?
 DataSourceAutoConfiguration을 포함해서 많은 AutoConfiguration 클래스들은 DataSource가 1개임을 가정하고 구성되어있습니다. 근데 이 프로젝트에선 DataSource 클래스가 총 3개(Master, Slave, Routing)가 있기 때문에, DataSourceAutoConfiguration이 작동하지 않아 오류를 내었습니다. 그래서 처음엔 DataSource 설정클래스에서 DataSourceAutoConfiguration을 제외하고, [트랜잭션매니저와 EntityManager 또한 직접 빈으로 등록](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/common/config/data_source/MyCustomJpaConfig.java) 해주었습니다.
 
-```java
-@EnableAutoConfiguration(exclude = {DataSourceAutoConfiguration.class})
-public class RoutingDataSourceConfig {
-    ...
-}
-```
 <br/>
-하지만 AutoConfiguration 클래스에 적용되는 @Conditional과 같은 어노테이션을 익히고나니, 사용자에 의해 등록된 DataSource 빈이 없을 때 DataSourceAutoConfiguration에 의해 새 DataSource빈을 생성함을 알 수 있었습니다. 
+하지만 꼭 이런식으로 해줘야할까 의문이 들어, AutoConfiguration 클래스에 적용되는 @Conditional과 같은 어노테이션을 익히고나니, 사용자에 의해 등록된 DataSource 빈이 없을 때 DataSourceAutoConfiguration에 의해 새 DataSource빈을 생성함을 알 수 있었습니다.
+
+그런데 제 프로젝트에선 이미 DataSource 타입의 빈을 3개 만들었으니, 어떤 DataSource를 AutoConfiguration이 사용해야할지 모르는 문제였던 겁니다.
 
 ```java
 public class DataSourceAutoConfiguration {
@@ -93,7 +89,7 @@ public class EmbeddedDataSourceConfiguration implements BeanClassLoaderAware {
 그래서 DataSourceAutoConfiguration을 다시 활성화시킨 뒤 DataSource를 @Primary로 지정해주었고, 정상적으로 작동하는 것을 확인했습니다.
 
 # Slave 서버 스케일업
-처음엔 master와 slave 서버 모두 1vCPU/2GB RAM으로 구성했는데, slave 서버의 CPU 이용률이 포화되어 8vCPU 8GM RAM으로 올려주었더니 CPU 이용률이 188%에 머물렀습니다. 
+처음엔 master와 slave 서버 모두 1vCPU / 2GB RAM으로 구성했는데, slave 서버의 CPU 이용률이 포화되어 8vCPU 8GM RAM으로 올려주었더니 CPU 이용률이 188%에 머물렀습니다.
 
 # 성능 향상
 성능 저하의 원인이 DB 병목인줄 모르고 이것저것 시도하며 성능 테스트하다가 레플리케이션을 시도하다보니 레플리케이션 적용 전의 TPS는 잘 모르겠지만, 마지막으로 TPS를 쟀을 때 793이었는데, 레플리케이션 후에 측정했을 때 4061로 크게 상승했습니다.
