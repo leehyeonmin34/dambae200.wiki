@@ -1,0 +1,7 @@
+# 문제
+요청 메시지를 처리하는 과정에서 발생하는 예외는 [@ControllerAdvice의  @MessageExceptionHandler](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/socket/exeption/GlobalMessageExceptionHandler.java) 가 글로벌하게 처리하게 했습니다. 기존 HTTP 예외를 처리하는 코드를 그대로 소켓용 @ControllerAdvice에 넣어줄 수도 있지만, 일단 코드 중복이 발생하는 것이고, 만약 HTTP용 @ControllerAdvice에서 다루는 예외가 추가되거나 코드가 바뀌면, 소켓용 @ControllerAdvice에도 코드 수정이 필요해지는 문제가 있었습니다.
+
+# Wrapper 구조로 HTTP 예외처리와 일관되게 처리
+그래서, 소켓용 @ControllerAdvice 내에 private inner class를 만들어, 기존 예외 처리 메서드를 Wrapping하는 메서드들을 정의하고, 소켓용 @ControllerAdvice의 메서드들은 그 메서드들을 사용함으로써, [기존 HTTP용 @ControllerAdvice에서 예외를 처리하던 방식](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/error/GlobalExceptionHandler.java) 을 참조하면서 소켓통신에 맞게 처리해주었습니다. 이 때 소켓용 @ControllerAdvice에 예외처리 메서드를 제공하는 inner class와 HTTP용 @ControllerAdvice는 [같은 인터페이스](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/error/GlobalExceptionHandlerInterface.java) 를 구현함으로써, 두 클래스가 처리하는 예외 종류에 차이가 없게 유도했습니다.
+
+<img width="1058" alt="스크린샷 2023-02-15 오후 12 48 25" src="https://user-images.githubusercontent.com/66104031/218924290-57ae44a8-64a6-4e27-a7d7-c5ee711e9ced.png">
