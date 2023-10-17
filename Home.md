@@ -35,7 +35,7 @@
 
 ## 캐시 & Redis
 
-[🔗 서버 부하를 줄이기 위해 캐싱 서버 적극 활용](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%90%EC%A3%BC-%EC%93%B0%EC%9D%B4%EB%8A%94-%EC%A0%95%EB%B3%B4%EB%8A%94-%EC%BA%90%EC%8B%9C%EB%A1%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
+[🔗 Redis hash 자료구조를 이용해 탐색시간 줄이기](https://github.com/leehyeonmin34/dambae200/wiki/Redis-hash-%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%B4-%ED%83%90%EC%83%89%EC%8B%9C%EA%B0%84-%EC%A4%84%EC%9D%B4%EA%B8%B0)
 
 [🔗 간편하게 캐시와 DB를 연계 활용하는 모듈 제작 🔥](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C-%EB%AA%A8%EB%93%88%EB%A1%9C-%EA%B0%84%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%BA%90%EC%8B%9C%EC%99%80-DB-%EC%97%B0%EA%B3%84-%ED%99%9C%EC%9A%A9)
 
