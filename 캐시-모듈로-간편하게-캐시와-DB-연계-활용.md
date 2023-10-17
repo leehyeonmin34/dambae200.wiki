@@ -59,7 +59,7 @@ public class CacheableRepository<K, V, REPO extends JpaRepository<V, K>> {
     final private Function<V, K> keyExtractor;
     final private CacheModule cacheModule;
 
-    // 모든 도메인에 쓰일 수 있을만한 공통 로직
+    // 모든 도메인에 쓰일 수 있을만한 공통 로직. 인자가 훨씬 줄어든다.
     public List<V> getAllCacheOrLoadByKeys(List<K> keys){
         return cacheModule.getAllCacheOrLoadByKeys(cacheType, keys, repository::findAllById);
     }
@@ -95,9 +95,9 @@ Cigarette cigarette = cigaretteCacheableRepository.getCacheOrLoad(id);
 
 # RedisCacheManager 없이 Enum으로 캐시 이름과 TTL 관리
 ## 문제
-@Cacheable의 경우, 레디스 접근이 RedisCache에 의해 이뤄지고 여기 쓰이는 설정값들은 RedisCacheManager에서 설정할 수 있습니다. 캐시 이름과 함께 TTL을 지정해줄 수가 있는데, 이러면 'key'라는 키로 캐시를 저장할 때 자동적으로 키 앞에 캐시 이름을 붙여 ```CacheName::key```로 캐시키를 만들어줍니다. 하지만 저는 Cacheable 말고 RedisTemplate을 사용했고, 이는 RedisManager의 설정에 영향을 받지 않아, 캐시 이름과 TTL을 글로벌하게 설정해줄 수 없었습니다. 그렇다고 캐시모듈 메서드를 매번 호출할 때마다 캐시 키와 TTL을 생성해서 넘겨주는 건 문제라고 생각했습니다.
+@Cacheable의 경우, 레디스 접근이 RedisCache에 의해 이뤄지고 여기 쓰이는 설정값들은 RedisCacheManager에서 설정할 수 있습니다. 캐시 이름과 함께 TTL을 지정해줄 수가 있는데, 이러면 'key'라는 키로 캐시를 저장할 때 자동적으로 키 앞에 캐시 이름을 붙여 ```CacheName::key```로 캐시키를 만들어줍니다. 하지만 저는 Cacheable 말고 RedisTemplate을 사용했고, 이는 RedisManager의 설정에 영향을 받지 않아, 캐시 이름과 TTL을 글로벌하게 설정해줄 수 없었습니다. 그렇다고 캐시모듈 메서드를 매번 호출할 때마다 캐시 키와 TTL을 직접 생성해서 넘겨주는 건 문제라고 생각했습니다.
 
-## 해결
+## Enum으로 해결
 캐시의 이름과 TTL을 관리하는 [CacheType](https://github.com/leehyeonmin34/dambae200/blob/main/src/main/java/com/dambae200/dambae200/global/cache/config/CacheType.java) 이라는 Enum을 만들고, 캐시 모듈의 메서드는 CacheType값을 인자로 전달받아, 캐시 모듈 내부에서 redisTemplate을 호출할 때 CacheType enum 안의 캐시 이름 값과 TTL 값을 사용함으로써, 캐시 모듈을 사용하는 사용자는 캐시 이름과 TTL을 신경쓰지 않아도 되게 했습니다.
 
 ```java
@@ -105,18 +105,20 @@ Cigarette cigarette = cigaretteCacheableRepository.getCacheOrLoad(id);
 @AllArgsConstructor
 public enum CacheType {
 
-    CIGARETTE("Cigarette", ONE_DAY),
-    SESSION_INFO("SessionInfo", ONE_HOUR),
-    ACCESS("Access", ONE_HOUR),
-    CIGARETTE_LIST("CigaretteList", ONE_HOUR),
-    CIGARETTE_DIRTY("CigaretteDirty", ONE_HOUR),
-    STORE("Store", ONE_HOUR),
-    USER("User",ONE_HOUR),
-    NOTIFIACTION("Notification", ONE_MINUTE * 10),
-    TEST("Test", ONE_DAY);
+    SESSION_INFO("SessionInfo", ONE_DAY * 7, RedisServerType.SESSION),
+
+    CIGARETTE("Cigarette", ONE_DAY, RedisServerType.CACHE),
+    ACCESS("Access", ONE_HOUR, RedisServerType.CACHE),
+    CIGARETTE_LIST("CigaretteList", ONE_HOUR, RedisServerType.CACHE),
+    CIGARETTE_DIRTY("CigaretteDirty", ONE_HOUR, RedisServerType.CACHE),
+    STORE("Store", ONE_HOUR, RedisServerType.CACHE),
+    USER("User",ONE_HOUR, RedisServerType.CACHE),
+    NOTIFIACTION("Notification", ONE_MINUTE * 10, RedisServerType.CACHE),
+    TEST("Test", ONE_DAY, RedisServerType.CACHE);
 
     private String cacheName;
     private int ttlSecond;
+    private RedisServerType redisServerType;
 
 }
 ```
