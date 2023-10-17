@@ -28,7 +28,7 @@
 
 [🔗 Channel Interceptor를 활용한 권한 체크 및 예외 처리](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B6%8C%ED%95%9C-%EA%B2%80%EC%82%AC%EC%99%80-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)    
 - ChannelInterceptor로 소켓 통신 권한 검사
-- StompSubProtocolErrorHandler로 소켓 통신 용 ControllerAdvice 밖 예외 처리
+- StompSubProtocolErrorHandler로 ControllerAdvice 밖 예외 처리
 
 <br />
   
