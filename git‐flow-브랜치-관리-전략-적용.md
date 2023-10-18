@@ -10,7 +10,7 @@
 - `Hot-Fix` : 배포를 진행한 후 발생한 버그를 수정해야 할 때 사용합니다.
 - `Master` : 배포시 사용합니다. 아직 배포단계에 이르지 않아 Master 브랜치에 내용이 없습니다.
 
-![image](https://github.com/leehyeonmin34/dambae200/assets/66104031/61629901-b123-44a0-b204-ff30124cf39b
+![image](https://github.com/leehyeonmin34/dambae200/assets/66104031/61629901-b123-44a0-b204-ff30124cf39b)
 
 # 느낀 점
 혼자서라도 여러명이서 같이 개발하는 상황이라고 생각하며 git-flow 브랜치 관리 전략을 사용해보니, merge, rebase, PR 등 깃에 대해 더 잘 알게 되었습니다.
