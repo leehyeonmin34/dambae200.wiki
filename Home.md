@@ -41,9 +41,9 @@
 
 [🔗 원자성을 위해 Redis에 @Transactional 적용하기](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9B%90%EC%9E%90%EC%84%B1%EC%9D%84-%EC%9C%84%ED%95%B4-Redis%EC%97%90-@Transactional-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0)
 
-[🔗 Redis Pipeline으로 Bulk Insert 시 네트워크 병목 개선](https://github.com/leehyeonmin34/dambae200/wiki/Redis-Pipeline%EC%9C%BC%EB%A1%9C-Bulk-Insert-%EC%8B%9C-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%B3%91%EB%AA%A9-%EA%B0%9C%EC%84%A0)
-
 [🔗 쓰기스큐 방지를 위해 분산락 AOP 제작](https://github.com/leehyeonmin34/dambae200/wiki/%EC%93%B0%EA%B8%B0%EC%8A%A4%ED%81%90-%EB%B0%A9%EC%A7%80%EB%A5%BC-%EC%9C%84%ED%95%B4-%EB%B6%84%EC%82%B0%EB%9D%BD-AOP-%EC%A0%81%EC%9A%A9)
+
+[🔗 Redis Pipeline으로 Bulk Insert 시 네트워크 병목 개선](https://github.com/leehyeonmin34/dambae200/wiki/Redis-Pipeline%EC%9C%BC%EB%A1%9C-Bulk-Insert-%EC%8B%9C-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%B3%91%EB%AA%A9-%EA%B0%9C%EC%84%A0)
 
 [🔗 캐시에 저장-로드할 때 리플렉션으로 DTO-Entity 변환](https://github.com/leehyeonmin34/dambae200/wiki/%EC%BA%90%EC%8B%9C%EC%97%90-%EC%A0%80%EC%9E%A5-%EB%A1%9C%EB%93%9C%ED%95%A0-%EB%95%8C-%EB%A6%AC%ED%94%8C%EB%A0%89%EC%85%98%EC%9C%BC%EB%A1%9C-DTO%E2%80%90Entity-%EB%B3%80%ED%99%98)
 
