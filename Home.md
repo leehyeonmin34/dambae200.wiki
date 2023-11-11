@@ -7,7 +7,7 @@
 
 [🔗 Jenkins와 Docker, nginx를 이용한 Blue-Green 무중단 배포 🔥](https://github.com/leehyeonmin34/dambae200/wiki/Jenkins%EC%99%80-Docker,-nginx%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EC%9E%90%EB%8F%99-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC)
 
-[🔗 nginx 적용하면서 CORS, hop by hop 헤더, 정적리소스 반환 문제 해결](https://github.com/leehyeonmin34/dambae200/wiki/nginx-%EC%A0%81%EC%9A%A9%ED%95%98%EB%A9%B4%EC%84%9C-CORS,-hop-by-hop-%ED%97%A4%EB%8D%94,-%EC%A0%95%EC%A0%81%EB%A6%AC%EC%86%8C%EC%8A%A4-%EB%B0%98%ED%99%98-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
+[🔗 로드밸런서 적용하면서 CORS, hop-by-hop 헤더, 정적리소스 반환 문제 해결](https://github.com/leehyeonmin34/dambae200/wiki/nginx-%EC%A0%81%EC%9A%A9%ED%95%98%EB%A9%B4%EC%84%9C-CORS,-hop-by-hop-%ED%97%A4%EB%8D%94,-%EC%A0%95%EC%A0%81%EB%A6%AC%EC%86%8C%EC%8A%A4-%EB%B0%98%ED%99%98-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
 
 [🔗 DB 레플리케이션으로 병목 완화](https://github.com/leehyeonmin34/dambae200/wiki/DB-%EB%A0%88%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9C%BC%EB%A1%9C-%EB%B3%91%EB%AA%A9-%EC%99%84%ED%99%94)
 
