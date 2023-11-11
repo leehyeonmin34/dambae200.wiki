@@ -24,23 +24,6 @@
 <br />
   
 
-## 소켓 통신
-
-[🔗 잦은 수정의 공동 편집을 이벤트 기반의 STOMP 소켓통신으로 구현](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%A6%EC%9D%80-%EC%88%98%EC%A0%95%EC%9D%98-%EA%B3%B5%EB%8F%99-%ED%8E%B8%EC%A7%91%EC%9D%84-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98%EC%9D%98-STOMP-%EC%86%8C%EC%BC%93%ED%86%B5%EC%8B%A0%EC%9C%BC%EB%A1%9C-%EA%B5%AC%ED%98%84)
-
-[🔗 통신 방식에 종속되지 않는 서비스 코드](https://github.com/leehyeonmin34/dambae200/wiki/%ED%86%B5%EC%8B%A0-%EB%B0%A9%EC%8B%9D%EC%97%90-%EC%A2%85%EC%86%8D%EB%90%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%BD%94%EB%93%9C)
-
-[🔗 비지니스 예외 발생 시 소켓 연결 유지하며 예외 메시지 발송](https://github.com/leehyeonmin34/dambae200/wiki/%EB%B9%84%EC%A7%80%EB%8B%88%EC%8A%A4-%EC%98%88%EC%99%B8-%EB%B0%9C%EC%83%9D-%EC%8B%9C-%EC%86%8C%EC%BC%93-%EC%97%B0%EA%B2%B0-%EC%9C%A0%EC%A7%80%ED%95%98%EB%A9%B0-%EC%98%88%EC%99%B8-%EB%A9%94%EC%8B%9C%EC%A7%80-%EB%B0%9C%EC%86%A1)
-
-[🔗 Wrapper 구조를 이용해 HTTP, 소켓 통신에서의 예외를 일관되게 처리](https://github.com/leehyeonmin34/dambae200/wiki/Wrapper-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%B4-HTTP,-%EC%86%8C%EC%BC%93-%ED%86%B5%EC%8B%A0%EC%97%90%EC%84%9C%EC%9D%98-%EC%98%88%EC%99%B8%EB%A5%BC-%EC%9D%BC%EA%B4%80%EB%90%98%EA%B2%8C-%EC%B2%98%EB%A6%AC)
-
-[🔗 Channel Interceptor를 활용한 권한 체크 및 예외 처리](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B6%8C%ED%95%9C-%EA%B2%80%EC%82%AC%EC%99%80-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)    
-- ChannelInterceptor로 소켓 통신 권한 검사
-- StompSubProtocolErrorHandler로 ControllerAdvice 밖 예외 처리
-
-<br />
-  
-
 ## 캐시 & Redis
 
 [🔗 Redis hash 자료구조를 이용해 탐색시간 줄이기](https://github.com/leehyeonmin34/dambae200/wiki/Redis-hash-%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%B4-%ED%83%90%EC%83%89%EC%8B%9C%EA%B0%84-%EC%A4%84%EC%9D%B4%EA%B8%B0)
@@ -67,6 +50,26 @@
 [🔗 DB 병목 지양을 위한 N + 1 쿼리 지양](https://github.com/leehyeonmin34/dambae200/wiki/JPA%EC%9D%98-%ED%8A%B9%EC%84%B1%EC%9D%84-%EC%9D%B4%ED%95%B4%ED%95%9C-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 [🔗 DB 락 최소화를 위한 @Transational 최소화](https://github.com/leehyeonmin34/dambae200/wiki/DB-%EB%9D%BD-%EC%B5%9C%EC%86%8C%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%9C-@Transactional-%EC%B5%9C%EC%86%8C%ED%99%94)
+
+
+<br />
+
+## 소켓 통신
+
+[🔗 잦은 수정의 공동 편집을 이벤트 기반의 STOMP 소켓통신으로 구현](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9E%A6%EC%9D%80-%EC%88%98%EC%A0%95%EC%9D%98-%EA%B3%B5%EB%8F%99-%ED%8E%B8%EC%A7%91%EC%9D%84-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B8%B0%EB%B0%98%EC%9D%98-STOMP-%EC%86%8C%EC%BC%93%ED%86%B5%EC%8B%A0%EC%9C%BC%EB%A1%9C-%EA%B5%AC%ED%98%84)
+
+[🔗 통신 방식에 종속되지 않는 서비스 코드](https://github.com/leehyeonmin34/dambae200/wiki/%ED%86%B5%EC%8B%A0-%EB%B0%A9%EC%8B%9D%EC%97%90-%EC%A2%85%EC%86%8D%EB%90%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%BD%94%EB%93%9C)
+
+[🔗 비지니스 예외 발생 시 소켓 연결 유지하며 예외 메시지 발송](https://github.com/leehyeonmin34/dambae200/wiki/%EB%B9%84%EC%A7%80%EB%8B%88%EC%8A%A4-%EC%98%88%EC%99%B8-%EB%B0%9C%EC%83%9D-%EC%8B%9C-%EC%86%8C%EC%BC%93-%EC%97%B0%EA%B2%B0-%EC%9C%A0%EC%A7%80%ED%95%98%EB%A9%B0-%EC%98%88%EC%99%B8-%EB%A9%94%EC%8B%9C%EC%A7%80-%EB%B0%9C%EC%86%A1)
+
+[🔗 Wrapper 구조를 이용해 HTTP, 소켓 통신에서의 예외를 일관되게 처리](https://github.com/leehyeonmin34/dambae200/wiki/Wrapper-%EA%B5%AC%EC%A1%B0%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%B4-HTTP,-%EC%86%8C%EC%BC%93-%ED%86%B5%EC%8B%A0%EC%97%90%EC%84%9C%EC%9D%98-%EC%98%88%EC%99%B8%EB%A5%BC-%EC%9D%BC%EA%B4%80%EB%90%98%EA%B2%8C-%EC%B2%98%EB%A6%AC)
+
+[🔗 Channel Interceptor를 활용한 권한 체크 및 예외 처리](https://github.com/leehyeonmin34/dambae200/wiki/%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EB%A5%BC-%ED%86%B5%ED%95%9C-%EA%B6%8C%ED%95%9C-%EA%B2%80%EC%82%AC%EC%99%80-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)    
+- ChannelInterceptor로 소켓 통신 권한 검사
+- StompSubProtocolErrorHandler로 ControllerAdvice 밖 예외 처리
+
+
+  
 
 
 
